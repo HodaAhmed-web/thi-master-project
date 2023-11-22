@@ -139,7 +139,7 @@ export default {
       v-b-tooltip
       id="companyName"
     >
-      {{ getTrimmedCompanyName }}
+      {{ getTrimmedCompanyName }} 
     </div>
     <b-tooltip
       v-if="getCompanyName && getCompanyName.length > 16"
@@ -166,8 +166,8 @@ export default {
             'disabled-list-item':
               packageType == 'Standalone' &&
               $t(item.label) != 'Sites & Devices' &&
-                $t(item.label) != 'Passport Account' &&
-                ($t(item.label) != 'Company Details' ||
+              $t(item.label) != 'Passport Account' &&
+              ($t(item.label) != 'Company Details' ||
                 ($t(item.label) == 'Company Details' && !isLtTechteam)),
           }"
           v-if="
@@ -239,12 +239,15 @@ export default {
             <li v-for="(subitem, index) of item.subItems" :key="index">
               <router-link
                 :to="subitem.link"
-                v-if="!hasItems(subitem) && currentUserPermissions[subitem.acl_name] &&
-              currentUserPermissions[subitem.acl_name].pivot &&
-              currentUserPermissions[subitem.acl_name].pivot.allowed == 1"
+                v-if="
+                  !hasItems(subitem) &&
+                    currentUserPermissions[subitem.acl_name] &&
+                    currentUserPermissions[subitem.acl_name].pivot &&
+                    currentUserPermissions[subitem.acl_name].pivot.allowed == 1
+                "
                 class="side-nav-link-ref"
-                >{{ $t(subitem.label) }} </router-link
-              >
+                >{{ $t(subitem.label) }}
+              </router-link>
               <a
                 v-if="hasItems(subitem)"
                 class="side-nav-link-a-ref has-arrow"
@@ -260,7 +263,7 @@ export default {
                   v-for="(subSubitem, index) of subitem.subItems"
                   :key="index"
                 >
-                  <router-link 
+                  <router-link
                     :to="subSubitem.link"
                     class="side-nav-link-ref"
                     >{{ $t(subSubitem.label) }}</router-link

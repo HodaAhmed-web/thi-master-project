@@ -5,323 +5,208 @@
     },
     "dropdown": {
       "megamenu": {
-        "text": "القائمة الضخمة",
+        "text": "Mega Menu",
         "uicontent": {
-          "title": "مكونات واجهة المستخدم",
+          "title": "UI Components",
           "list": {
-            "lightbox": "صندوق مضئ",
-            "rangeslider": "شريط التمرير",
-            "sweetalert": "تنبيه لطيف",
-            "rating": "تقييم",
-            "forms": "نماذج",
-            "tables": "الجداول",
-            "charts": "الرسوم البيانية"
+            "lightbox": "Lightbox",
+            "rangeslider": "Range Slider",
+            "sweetalert": "Sweet Alert",
+            "rating": "Rating",
+            "forms": "Forms",
+            "tables": "Tables",
+            "charts": "Charts"
           }
         },
         "application": {
-          "title": "التطبيقات",
+          "title": "Applications",
           "list": {
-            "ecommerce": "التجارة الإلكترونية",
-            "calendar": "التقويم",
-            "email": "البريد الإلكتروني",
-            "projects": "المشاريع",
-            "tasks": "مهام",
-            "contacts": "جهات الاتصال"
+            "ecommerce": "Ecommece",
+            "calendar": "Calendar",
+            "email": "Email",
+            "projects": "Projects",
+            "tasks": "Tasks",
+            "contacts": "Contacts"
           }
         },
         "extrapages": {
-          "title": "صفحات اضافية",
+          "title": "Extra Pages",
           "list": {
-            "lightsidebar": "شريط جانبي خفيف",
-            "compactsidebar": "شريط جانبي مضغوط",
-            "horizontallayout": "التخطيط الأفقي",
-            "maintenance": "اعمال صيانة",
-            "comingsoon": "قريبا",
-            "timeline": "الجدول الزمني",
-            "faqs": "الأسئلة الشائعة"
+            "lightsidebar": "Light Sidebar",
+            "compactsidebar": "Compact Sidebar",
+            "horizontallayout": "Horizontal Layout",
+            "maintenance": "Maintenance",
+            "comingsoon": "Coming Soon",
+            "timeline": "Timeline",
+            "faqs": "FAQs"
           }
         }
       },
       "site": {
         "list": {
-          "github": "جيثب",
+          "github": "GitHub",
           "bitbucket": "Bitbucket",
-          "dribbble": "المراوغة",
-          "dropbox": "بصندوق الإسقاط",
-          "mailchimp": "بريد الشمبانزي",
-          "slack": "تثاقل"
+          "dribbble": "Dribbble",
+          "dropbox": "Dropbox",
+          "mailchimp": "Mail Chimp",
+          "slack": "Slack"
         }
       },
       "notification": {
         "badge": "3",
-        "text": "إشعارات",
-        "subtext": "عرض الكل",
+        "text": "Notifications",
+        "subtext": "View All",
         "order": {
-          "title": "تم تقديم طلبك",
-          "text": "إذا دمجت عدة لغات القواعد",
-          "time": "قبل 3 دقائق"
+          "title": "Your order is placed",
+          "text": "If several languages coalesce the grammar",
+          "time": "3 min ago"
         },
         "james": {
-          "title": "جيمس لومير",
-          "text": "سيبدو الأمر مثل اللغة الإنجليزية المبسطة.",
-          "time": "منذ 1 ساعة"
+          "title": "James Lemire",
+          "text": "It will seem like simplified English.",
+          "time": "1 hours ago"
         },
         "item": {
-          "title": "يتم شحن البند الخاص بك",
-          "text": "إذا دمجت عدة لغات القواعد",
-          "time": "قبل 3 دقائق"
+          "title": "Your item is shipped",
+          "text": "If several languages coalesce the grammar",
+          "time": "3 min ago"
         },
         "salena": {
-          "title": "سالينا لايفيلد",
-          "text": "بصفتي صديقًا متشككًا في كامبريدج لأعمال الغرب.",
-          "time": "منذ 1 ساعة"
+          "title": "Salena Layfield",
+          "text": "As a skeptical Cambridge friend of mine occidental.",
+          "time": "1 hours ago"
         },
-        "button": "تحميل المزيد.."
+        "button": "Load More.."
       },
       "henry": {
-        "text": "هنري",
+        "text": "Henry",
         "list": {
-          "profile": "الملف الشخصي",
-          "mywallet": "محفظتي",
-          "settings": "إعدادات",
-          "lockscreen": "اقفل الشاشة",
-          "logout": "تسجيل خروج"
+          "profile": "Profile",
+          "mywallet": "My Wallet",
+          "settings": "Settings",
+          "lockscreen": "Lock screen",
+          "logout": "Logout"
         }
       }
     }
   },
   "menuitems": {
+    "integration": {
+      "text": "الدمج"
+    },
     "menu": {
-      "text": "قائمة طعام"
+      "text": "القائمة"
     },
-    "dashboards": {
-      "text": "لوحات المعلومات",
-      "badge": "03",
-      "list": {
-        "default": "إفتراضي",
-        "saas": "ساس",
-        "crypto": "تشفير"
-      }
-    },
-    "layouts": {
-      "text": "التخطيطات",
-      "list": {
-        "horizontal": "عرضي",
-        "lightsidebar": "شريط جانبي خفيف",
-        "compactsidebar": "شريط جانبي مضغوط",
-        "iconsidebar": "الشريط الجانبي للرموز",
-        "boxed": "تخطيط محاصر",
-        "coloredsidebar": "الشريط الجانبي الملون",
-        "vertical": "عمودي",
-        "lighttopbar": "شريط علوي خفيف",
-        "coloredheader": "رأس ملون"
-      }
-    },
-    "apps": {
-      "text": "تطبيقات"
-    },
-    "calendar": {
-      "text": "التقويم"
-    },
-    "chat": {
-      "text": "دردشة",
-      "badge": "جديد"
-    },
-    "ecommerce": {
-      "text": "التجارة الإلكترونية",
-      "list": {
-        "products": "منتجات",
-        "productdetail": "تفاصيل المنتج",
-        "orders": "الطلب #٪ s",
-        "customers": "الزبائن",
-        "cart": "عربة التسوق",
-        "checkout": "الدفع",
-        "shops": "محلات",
-        "addproduct": "أضف منتج"
-      }
-    },
-    "crypto": {
-      "text": "تشفير",
-      "list": {
-        "wallet": "محفظة نقود",
-        "buy/sell": "شراء بيع",
-        "exchange": "تبادل",
-        "lending": "الإقراض",
-        "orders": "الطلب #٪ s",
-        "kycapplication": "تطبيق KYC",
-        "icolanding": "ICO Landing"
-      }
-    },
-    "email": {
-      "text": "البريد الإلكتروني",
-      "list": {
-        "inbox": "صندوق الوارد",
-        "reademail": "قراءة البريد الإلكتروني"
-      }
-    },
-    "invoices": {
-      "text": "فواتير",
-      "list": {
-        "invoicelist": "قائمة الفاتورة",
-        "invoicedetail": "تفاصيل الفاتورة"
-      }
-    },
-    "projects": {
-      "text": "المشاريع",
-      "list": {
-        "grid": "شبكة المشاريع",
-        "projectlist": "قائمة المشاريع",
-        "overview": "ملخص المشروع",
-        "create": "خلق جديد إبداع جديد"
-      }
-    },
-    "tasks": {
-      "text": "مهام",
-      "list": {
-        "tasklist": "قائمة المهام",
-        "kanban": "مجلس كانبان",
-        "createtask": "إنشاء مهمة"
-      }
-    },
-    "contacts": {
-      "text": "جهات الاتصال",
-      "list": {
-        "usergrid": "شبكة المستخدم",
-        "userlist": "قائمة المستخدم",
-        "profile": "الملف الشخصي"
-      }
-    },
-    "pages": {
-      "text": "الصفحات"
-    },
-    "authentication": {
-      "text": "المصادقة",
-      "list": {
-        "login": "تسجيل الدخول",
-        "register": "تسجيل",
-        "recoverpwd": "إستعادة كلمة المرور",
-        "lockscreen": "اقفل الشاشة"
-      }
-    },
-    "utility": {
-      "text": "خدمة",
-      "list": {
-        "starter": "صفحة المبتدئين",
-        "maintenance": "اعمال صيانة",
-        "timeline": "الجدول الزمني",
-        "faqs": "الأسئلة الشائعة",
-        "pricing": "التسعير",
-        "error404": "خطأ 404",
-        "error500": "خطأ 500"
-      }
-    },
-    "components": {
-      "text": "مكونات"
-    },
-    "uielements": {
-      "text": "عناصر واجهة المستخدم",
-      "list": {
-        "alerts": "التنبيهات",
-        "buttons": "أزرار",
-        "cards": "البطاقات",
-        "carousel": "دائري",
-        "dropdowns": "هبوط قطرة",
-        "grid": "جريد",
-        "images": "صور",
-        "modals": "مشروط",
-        "rangeslider": "شريط التمرير",
-        "progressbar": "أشرطة التقدم",
-        "sweetalert": "تنبيه لطيف",
-        "tabs": "علامات التبويب والأكورديون",
-        "typography": "الطباعة",
-        "video": "فيديو",
-        "general": "جنرال لواء",
-        "colors": "الألوان",
-        "lightbox": "صندوق مضئ",
-        "cropper": "صورة كروبر"
-      }
-    },
-    "forms": {
-      "text": "نماذج",
-      "badge": "8",
-      "list": {
-        "elements": "عناصر النموذج",
-        "layouts": "تخطيطات النموذج",
-        "validation": "التحقق من صحة النموذج",
-        "advanced": "نموذج متقدم",
-        "editor": "محرر النماذج",
-        "fileupload": "تحميل ملف النموذج",
-        "repeater": "مكرر النموذج",
-        "wizard": "معالج النماذج",
-        "mask": "قناع النموذج"
-      }
-    },
-    "tables": {
-      "text": "الجداول",
-      "list": {
-        "basic": "الجداول الأساسية",
-        "advanced": "جدول متقدم"
-      }
-    },
-    "charts": {
-      "text": "الرسوم البيانية",
-      "list": {
-        "apex": "مخطط أبيكس",
-        "chartjs": "مخطط Chartjs",
-        "chartist": "مخطط رسومي",
-        "echart": "مخطط E"
-      }
-    },
-    "icons": {
-      "text": "أيقونات",
-      "list": {
-        "boxicons": "Boxicons",
-        "materialdesign": "التصميم المادي",
-        "dripicons": "Dripicons",
-        "fontawesome": "الخط رائع"
-      }
-    },
-    "maps": {
-      "text": "خرائط",
-      "list": {
-        "googlemap": "خرائط جوجل",
-        "leafletmap": "خرائط النشرة"
-      }
-    },
-    "multilevel": {
-      "text": "متعدد المستويات",
-      "list": {
-        "level1": {
-          "1": "المستوى 1.1",
-          "2": "المستوى 1.2",
-          "level2": {
-            "1": "المستوى 2.1",
-            "2": "المستوى 2.2"
-          }
-        }
-      }
-    },
-    "passport": {
-      "text": "جواز السفر",
-      "badge": "03",
-      "list": {
-        "default": "Default",
-        "saas": "Saas",
-        "crypto": "Crypto"
-      }
+    "journey": {
+      "text": "منشئ الرحلة"
     },
     "company": {
       "text": "تفاصيل الشركه"
     },
+    "compliance": {
+      "text": "امتثال"
+    },
+    "alerts": {
+      "text": "التنبيهات"
+    },
+    "emergencySessions": {
+      "text": "جلسات الطوارئ"
+    },
+    "announcements": {
+      "text": "التصريحات"
+    },
+    "timesheet": {
+      "text": "ورقة التوقيت"
+    },
+    "vistissummary": {
+      "text": "ملخص الزيارات"
+    },
     "dashboard": {
       "text": "لوحة التحكم",
-      "badge": "03",
+      "badge": "03"
+    },
+    "passport": {
+      "text": "حساب جواز السفر",
+      "badge": "03"
+    },
+    "entities": {
+      "text": "الشركات",
+      "badge": "03"
+    },
+    "system": {
+      "text": "النظام"
+    },
+    "kiosks": {
+      "text": "الأكشاك",
       "list": {
-        "default": "Default",
-        "saas": "Saas",
-        "crypto": "Crypto"
+        "all": "الكل",
+        "new": "جديد"
+      }
+    },
+    "users": {
+      "text": "المستخدمين",
+      "list": {
+        "all": "قائمة المستخدمين",
+        "new": "جديد"
+      }
+    },
+    "userssettings": {
+      "text": "مجلس مراقبة الازدواجية",
+      "list": {
+        "all": "قائمة المستخدمين",
+        "new": "جديد"
+      }
+    },
+    "usersTypes": {
+      "text": "أنواع المستخدمين"
+    },
+    "sites": {
+      "text": "المواقع والأجهزة",
+      "list": {
+        "all": "الكل",
+        "sites": "قائمة المواقع"
+      }
+    },
+    "Reporting": {
+      "text": "التقارير",
+      "list": {
+        "Time": "الوقت",
+        "UsersNotOnSite": "المستخدمين ليسوا في الموقع",
+        "History": "التاريخ",
+        "trackTrace": "التتبع",
+        "exportList": "قائمة التصدير",
+        "daemonLogs": "سجلات الكشك",
+        "printer": "قائمة الطباعة"
+      }
+    },
+    "scans": {
+      "text": "المسح",
+      "list": {
+        "all": "الكل",
+        "new": "جديد"
+      }
+    },
+    "settings": {
+      "text": "إعدادات المستخدم",
+      "usertypes": {
+        "text": "أنواع المستخدمين"
+      },
+      "privacyManager": {
+        "text": "مدير الخصوصية"
+      },
+      "addusertype": {
+        "text": "جديد"
+      },
+      "import": {
+        "text": "استيراد المستخدمين"
+      },
+      "attendanceModes": {
+        "text": "أوضاع الحضور"
       }
     }
   },
-  "manage_billing": "ادارة الدفع"
+  "manage_billing": "إدارة الفواتير",
+  "Emergency List": "قائمة الطوارئ",
+  "Add Visits":"إضافة الزيارات",
+  "Logout": "تسجيل الخروج"
 }

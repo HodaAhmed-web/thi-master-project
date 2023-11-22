@@ -124,44 +124,15 @@
     },
     "dashboard": {
       "text": "Dashboard",
-      "badge": "03",
-      "list": {
-        "default": "Default",
-        "saas": "Saas",
-        "crypto": "Crypto"
-      }
+      "badge": "03"
     },
     "passport": {
       "text": "Passport Account",
-      "badge": "03",
-      "list": {
-        "default": "Default",
-        "saas": "Saas",
-        "crypto": "Crypto"
-      }
+      "badge": "03"
     },
     "entities": {
       "text": "Companies",
-      "badge": "03",
-      "list": {
-        "default": "Default",
-        "saas": "Saas",
-        "crypto": "Crypto"
-      }
-    },
-    "layouts": {
-      "text": "Layouts",
-      "list": {
-        "horizontal": "Horizontal",
-        "lightsidebar": "Light Sidebar",
-        "compactsidebar": "Compact Sidebar",
-        "iconsidebar": "Icons Sidebar",
-        "boxed": "Boxed Layout",
-        "coloredsidebar": "Colored Sidebar",
-        "vertical": "Vertical",
-        "lighttopbar": "Light Topbar",
-        "coloredheader": "Colored Header"
-      }
+      "badge": "03"
     },
     "system": {
       "text": "System"
@@ -233,156 +204,11 @@
       "attendanceModes": {
         "text": "Attendance Modes"
       }
-    },
-    "email": {
-      "text": "Email",
-      "list": {
-        "inbox": "Inbox",
-        "reademail": "Read Email"
-      }
-    },
-    "invoices": {
-      "text": "Invoices",
-      "list": {
-        "invoicelist": "Invoice List",
-        "invoicedetail": "Invoice Detail"
-      }
-    },
-    "projects": {
-      "text": "Projects",
-      "list": {
-        "grid": "Projects Grid",
-        "projectlist": "Projects List",
-        "overview": "Project Overview",
-        "create": "Create New"
-      }
-    },
-    "tasks": {
-      "text": "Tasks",
-      "list": {
-        "tasklist": "Task List",
-        "kanban": "Kanban Board",
-        "createtask": "Create Task"
-      }
-    },
-    "contacts": {
-      "text": "Contacts",
-      "list": {
-        "usergrid": "User Grid",
-        "userlist": "User List",
-        "profile": "Profile"
-      }
-    },
-    "pages": {
-      "text": "Pages"
-    },
-    "authentication": {
-      "text": "Authentication",
-      "list": {
-        "login": "Login",
-        "register": "Register",
-        "recoverpwd": "Recover Password",
-        "lockscreen": "Lock screen"
-      }
-    },
-    "utility": {
-      "text": "Utility",
-      "list": {
-        "starter": "Starter Page",
-        "maintenance": "Maintenance",
-        "timeline": "Timeline",
-        "faqs": "FAQs",
-        "pricing": "Pricing",
-        "error404": "Error 404",
-        "error500": "Error 500"
-      }
-    },
-    "components": {
-      "text": "Components"
-    },
-    "uielements": {
-      "text": "UI Elements",
-      "list": {
-        "alerts": "Alerts",
-        "buttons": "Buttons",
-        "cards": "Cards",
-        "carousel": "Carousel",
-        "dropdowns": "Dropdowns",
-        "grid": "Grid",
-        "images": "Images",
-        "modals": "Modals",
-        "rangeslider": "Range Slider",
-        "progressbar": "Progress Bars",
-        "sweetalert": "Sweet Alert",
-        "tabs": "Tabs & Accordions",
-        "typography": "Typography",
-        "video": "Video",
-        "general": "General",
-        "colors": "Colors",
-        "lightbox": "Lightbox",
-        "cropper": "Image Cropper"
-      }
-    },
-    "forms": {
-      "text": "Forms",
-      "badge": "8",
-      "list": {
-        "elements": "Form Elements",
-        "layouts": "Form Layouts",
-        "validation": "Form Validation",
-        "advanced": "Form Advanced",
-        "editor": "Form Editor",
-        "fileupload": "Form File Upload",
-        "repeater": "Form Repeater",
-        "wizard": "Form Wizard",
-        "mask": "Form Mask"
-      }
-    },
-    "tables": {
-      "text": "Tables",
-      "list": {
-        "basic": "Basic Tables",
-        "advanced": "Advanced Table"
-      }
-    },
-    "charts": {
-      "text": "Charts",
-      "list": {
-        "apex": "Apex Chart",
-        "chartjs": "Chartjs Chart",
-        "chartist": "Chartist Chart",
-        "echart": "E Chart"
-      }
-    },
-    "icons": {
-      "text": "Icons",
-      "list": {
-        "boxicons": "Boxicons",
-        "materialdesign": "Material Design",
-        "dripicons": "Dripicons",
-        "fontawesome": "Font awesome"
-      }
-    },
-    "maps": {
-      "text": "Maps",
-      "list": {
-        "googlemap": "Google Maps",
-        "leafletmap": "Leaflet Maps"
-      }
-    },
-    "multilevel": {
-      "text": "Multi Level",
-      "list": {
-        "level1": {
-          "1": "Level 1.1",
-          "2": "Level 1.2",
-          "level2": {
-            "1": "Level 2.1",
-            "2": "Level 2.2"
-          }
-        }
-      }
     }
   },
-  "manage_billing": "Manage Billing"
+  "manage_billing": "Manage Billing",
+  
+  "Emergency List": "Emergency List",
+  "Add Visits":"Add Visits",
+  "Logout": "Logout"
 }

@@ -4488,7 +4488,6 @@ export default {
 
     <!-- grid -->
     <section class="dashboard-white-bg-sec dashboard-grid">
-      asdasd
       <DxDataGrid
         id="gridContainer"
         :ref="dataGridRef"
