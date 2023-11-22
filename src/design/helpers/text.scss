@@ -1,0 +1,29 @@
+@import "./vp.variables.scss";
+$step: 100;
+
+@for $i from 1 through 10 {
+    $weight: $i * $step;
+
+    #{".vp-font-weight-" + $weight} {
+        font-weight: $weight !important;
+    }
+}
+
+
+@for $i from 1 through 64 {
+    #{".vp-font-size-" + $i} {
+        font-size: $i + px !important;
+    }
+}
+
+@for $i from 1 through 30 {
+    #{".vp-lh-" + $i} {
+        line-height: $i !important;
+    }
+}
+
+@each $color-name, $color in $colors {
+    #{".vp-color-" + $color-name} {
+        color: $color !important;
+    }
+}

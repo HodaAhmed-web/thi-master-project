@@ -1,0 +1,32 @@
+$primary: #2776ff;
+$warning: #fbbc05;
+$warning-1: #f46a6a;
+$warning-2: #ffa500;
+$white-1: #ffffff;
+$blue-1: #103f5e;
+$blue-2: #2680eb;
+$grey-1: #f2f2f2;
+$grey-2: #787878;
+$grey-3: #939393;
+$grey-4: #c7c7c7;
+$grey-5:#666666;
+$black-1: #000000de;
+$black-2: #4a4a4a71;
+$green-1: #34c38f;
+$colors: (
+    primary: $primary,
+    warning: $warning,
+    warning-1: $warning-1,
+    white-1: $white-1,
+    blue-1: $blue-1,
+    blue-2: $blue-2,
+    grey-1: $grey-1,
+    grey-2: $grey-2,
+    grey-3: $grey-3,
+    grey-4: $grey-4,
+    grey-5: $grey-5,
+    black-1: $black-1,
+    black-2: $black-2,
+    green-1: $green-1,
+    warning-2: $warning-2,
+);

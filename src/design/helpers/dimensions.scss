@@ -1,0 +1,25 @@
+@for $i from 1 to 1660 {
+    #{".vp-width-" + $i} {
+        width: $i + px;
+    }
+
+    #{".vp-max-width-" + $i} {
+        max-width: $i + px;
+    }
+
+    #{".vp-min-width-" + $i} {
+        min-width: $i + px;
+    }
+
+    #{".vp-width-percent-" + $i} {
+        width: $i * 1%;
+    }
+
+    #{".vp-height-" + $i} {
+        height: $i + px;
+    }
+
+    #{".vp-min-height-" + $i} {
+        min-height: $i + px;
+    }
+}

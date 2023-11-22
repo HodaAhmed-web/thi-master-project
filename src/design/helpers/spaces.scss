@@ -1,0 +1,78 @@
+@for $space from 0 through 150 {
+    .vp-pa-#{$space} {
+        padding: #{$space}px !important;
+    }
+
+    .vp-py-#{$space} {
+        padding-top: #{$space}px !important;
+        padding-bottom: #{$space}px !important;
+    }
+
+    .vp-px-#{$space} {
+        padding-left: #{$space}px !important;
+        padding-right: #{$space}px !important;
+    }
+
+    .vp-pt-#{$space} {
+        padding-top: #{$space}px !important;
+    }
+
+    .vp-pb-#{$space} {
+        padding-bottom: #{$space}px !important;
+    }
+
+    .vp-pl-#{$space} {
+        padding-left: #{$space}px !important;
+    }
+
+    .vp-pr-#{$space} {
+        padding-right: #{$space}px !important;
+    }
+
+    .vp-ma-#{$space} {
+        margin: #{$space}px !important;
+    }
+
+    .vp-my-#{$space} {
+        margin-top: #{$space}px !important;
+        margin-bottom: #{$space}px !important;
+    }
+
+    .vp-mx-#{$space} {
+        margin-left: #{$space}px !important;
+        margin-right: #{$space}px !important;
+    }
+
+    .vp-mt-#{$space} {
+        margin-top: #{$space}px !important;
+    }
+
+    .vp-mb-#{$space} {
+        margin-bottom: #{$space}px !important;
+    }
+
+    .vp-ml-#{$space} {
+        margin-left: #{$space}px !important;
+    }
+
+    .vp-mr-#{$space} {
+        margin-right: #{$space}px !important;
+    }
+
+    
+    .vp-mt-minus-#{$space} {
+        margin-top: #{$space * -1}px !important;
+    }
+
+    .vp-mb-minus-#{$space} {
+        margin-bottom: #{$space * -1}px !important;
+    }
+
+    .vp-mr-minus-#{$space} {
+        margin-right: #{$space * -1}px !important;
+    }
+
+    .vp-ml-minus-#{$space} {
+        margin-left: #{$space * -1}px !important;
+    }
+}

@@ -1,0 +1,7 @@
+@import "./vp.variables.scss";
+
+@each $color-name, $color in $colors {
+    #{".vp-bg-" + $color-name} {
+        background-color: $color;
+    }
+}

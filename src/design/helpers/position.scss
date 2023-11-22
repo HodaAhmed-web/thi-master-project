@@ -1,0 +1,29 @@
+@for $i from 1 to 1024 {
+    #{".vp-top-" + $i} {
+        top: $i + px;
+    }
+
+    #{".vp-bottom-" + $i} {
+        bottom: $i + px;
+    }
+
+    #{".vp-left-" + $i} {
+        left: $i + px;
+    }
+
+    #{".vp-right-" + $i} {
+        right: $i + px !important;
+    }
+}
+
+.vp-pos-relative {
+    position: relative;
+}
+
+.vp-pos-absolute {
+    position: absolute;
+}
+
+.vp-pos-fixed {
+    position: fixed;
+}
