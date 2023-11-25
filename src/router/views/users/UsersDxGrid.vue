@@ -522,7 +522,7 @@ export default {
   },
   data() {
     return {
-      title: "Users",
+      title: this.$t("Users"),
       selectedUsersIds: [],
       selectedIds: [],
       allLabels: [],

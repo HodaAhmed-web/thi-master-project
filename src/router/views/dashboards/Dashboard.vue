@@ -1,5 +1,5 @@
 <script>
-import Vue from 'vue';
+import Vue from "vue";
 import { mapActions, mapGetters } from "vuex";
 import moment from "moment";
 import Layout from "../../layouts/main";
@@ -28,18 +28,18 @@ import { default as Button } from "devextreme-vue/button";
 import DxDropDownButton from "devextreme-vue/drop-down-button";
 import AlertFoundActiveSession from "@/components/emergency/AlertFoundActiveSession";
 import MassactionIndex from "../dailylogUsersMassaction/MassactionIndex.vue";
-import AttendanceModeDeniedAccess from "@/components/sharedCells/userAction/AttendanceModeDeniedAccess.vue"
+import AttendanceModeDeniedAccess from "@/components/sharedCells/userAction/AttendanceModeDeniedAccess.vue";
 // import UnpermittedAllUsers from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers.vue";
 // import UnpermittedUsers from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedUsers.vue";
 
-import UnpermittedAllAttendanceMode from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/AttendanceMode.vue" 
-import UnpermittedAllExpected from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/Expected.vue" 
-import UnpermittedAllExpectedNotToday from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/ExpectedNotToday.vue" 
-import UnpermittedAllHost from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/Host.vue" 
-import UnpermittedAttendanceMode from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/AttendanceMode.vue" 
-import UnpermittedExpected from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/Expected.vue" 
-import UnpermittedExpectedNotToday from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/ExpectedNotToday.vue" 
-import UnpermittedHost from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/Host.vue" 
+import UnpermittedAllAttendanceMode from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/AttendanceMode.vue";
+import UnpermittedAllExpected from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/Expected.vue";
+import UnpermittedAllExpectedNotToday from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/ExpectedNotToday.vue";
+import UnpermittedAllHost from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedAllUsers/Host.vue";
+import UnpermittedAttendanceMode from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/AttendanceMode.vue";
+import UnpermittedExpected from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/Expected.vue";
+import UnpermittedExpectedNotToday from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/ExpectedNotToday.vue";
+import UnpermittedHost from "@/router/views/dailylogUsersMassaction/modals/acl/UnpermittedSomeUsers/Host.vue";
 
 // import DxValidator, {
 //     DxCustomRule
@@ -86,8 +86,8 @@ const subGridRef = "dataGrid";
 import "whatwg-fetch";
 import { countryCodes } from "./codes";
 import Api from "../../../services/Api";
-import { deletedUserMixin } from '@/utils/mixins/deletedUserMixin'
-import {rfidFormatterMixin} from '@/utils/mixins/rfidFormatterMixin'
+import { deletedUserMixin } from "@/utils/mixins/deletedUserMixin";
+import { rfidFormatterMixin } from "@/utils/mixins/rfidFormatterMixin";
 
 function isNotEmpty(value) {
   return value !== undefined && value !== null && value !== "";
@@ -124,7 +124,7 @@ export default {
     "hasDocuments",
     "vaccineColumn",
   ],
-  mixins: [exportExel,rfidFormatterMixin,deletedUserMixin],
+  mixins: [exportExel, rfidFormatterMixin, deletedUserMixin],
   components: {
     MassactionIndex,
     Layout,
@@ -185,7 +185,7 @@ export default {
     UnpermittedAttendanceMode,
     UnpermittedExpected,
     UnpermittedExpectedNotToday,
-    UnpermittedHost
+    UnpermittedHost,
   },
   data() {
     return {
@@ -236,19 +236,29 @@ export default {
       open: false,
       countryCodes,
       dateRange: [
-        moment(new Date().setHours(0, 0, 0, 0)).utc().format("YYYY-MM-DD HH:mm:ss"),
-        moment(new Date().setHours(23, 59, 59, 999)).utc().format("YYYY-MM-DD HH:mm:ss"),
+        moment(new Date().setHours(0, 0, 0, 0))
+          .utc()
+          .format("YYYY-MM-DD HH:mm:ss"),
+        moment(new Date().setHours(23, 59, 59, 999))
+          .utc()
+          .format("YYYY-MM-DD HH:mm:ss"),
       ],
       dateRangeLocal: [
-        moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD"),
-        moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD"),
+        moment
+          .utc(new Date(Date.now()))
+          .tz(moment.tz.guess())
+          .format("YYYY-MM-DD"),
+        moment
+          .utc(new Date(Date.now()))
+          .tz(moment.tz.guess())
+          .format("YYYY-MM-DD"),
       ],
       resetPhone(rowData, value) {
         rowData.Phone = "";
         this.defaultSetCellValue(rowData, value);
       },
       finalParams: {},
-      title: "Dashboard",
+      title: this.$t("Dashboard"),
       visitNotes: "",
       visitNotesCopy: "",
       isDisabled: false,
@@ -300,7 +310,8 @@ export default {
           ].forEach((i) => {
             if (i in loadOptions && isNotEmpty(loadOptions[i])) {
               params += `${i}=${JSON.stringify(loadOptions[i])}&`;
-              if (i == "filter") filterQuery += `${JSON.stringify(loadOptions[i])}`;
+              if (i == "filter")
+                filterQuery += `${JSON.stringify(loadOptions[i])}`;
               if (i == "sort") {
                 sortObject.sortField = loadOptions[i][0].selector;
                 sortObject.sortOrder = loadOptions[i][0].desc ? "desc" : "asc";
@@ -374,7 +385,9 @@ export default {
               }
             } else {
               finalFilterObject[filters[0]] =
-                filters[1] === "contains" || filters[1] === "=" ? filters[2] : filters[2];
+                filters[1] === "contains" || filters[1] === "="
+                  ? filters[2]
+                  : filters[2];
             }
             if (this.multipleFilters.length > 0) {
               this.multipleFilters.push(finalFilterObject);
@@ -395,7 +408,8 @@ export default {
                         ? filter[1][0][0] + "HeaderFilter"
                         : filter[1][0] + "HeaderFilter";
                     const columnHeaderFilter =
-                      columnHeader.charAt(0).toLowerCase() + columnHeader.slice(1);
+                      columnHeader.charAt(0).toLowerCase() +
+                      columnHeader.slice(1);
                     // console.log(columnHeader); // name of column filter
                     if (typeof filter[1][0] === "object") {
                       // console.log('obj');
@@ -471,7 +485,8 @@ export default {
                           const filterExist = this.multipleFilters.find(
                             (item) => item[filter[0]]
                           );
-                          if (!filterExist) this.multipleFilters.push(finalFilter);
+                          if (!filterExist)
+                            this.multipleFilters.push(finalFilter);
                           else filterExist[filter[0]].push(filter[2][0]);
                         }
                       }
@@ -514,7 +529,11 @@ export default {
                     if (!filterExist) this.multipleFilters.push(finalFilter);
                     else filterExist[filter[0]].push(filter[2][0]);
                   }
-                  if (filter[1] === ">=" || filter[1] === "<=" || filter[1] === "<") {
+                  if (
+                    filter[1] === ">=" ||
+                    filter[1] === "<=" ||
+                    filter[1] === "<"
+                  ) {
                     const finalFilter = {};
                     const filter2 =
                       typeof filter[2] !== "number" && filter[2].includes("/")
@@ -586,53 +605,66 @@ export default {
             queryParams.isExporting = true;
           }
           return Api()
-            .get(`/visit_list/${store.getters["authfack/currentEntity"].id}${params}`, {
-              params: queryParams,
-            })
+            .get(
+              `/visit_list/${store.getters["authfack/currentEntity"].id}${params}`,
+              {
+                params: queryParams,
+              }
+            )
             .then((data) => {
               // console.log("dashboarddata", data);
               const dd = [];
               let entity = store.getters["authfack/currentEntity"];
               data.data.data.map((scan) => {
-                const isDeletedUser = this.checkIfUserIsDeleted(scan?.user?.current_entity?.id)
+                const isDeletedUser = this.checkIfUserIsDeleted(
+                  scan?.user?.current_entity?.id
+                );
                 let userTimezone = moment.tz.guess();
                 let imageScan = "";
                 if (scan.scan[0])
                   scan.scan.map((item) => {
                     if (item.image && !imageScan)
-                      imageScan = item.image_base64 ? item.image_base64 : item.image;
+                      imageScan = item.image_base64
+                        ? item.image_base64
+                        : item.image;
                   });
                 // console.log("found", imageScan);
                 // if (imageScan !== null) {
                 // imageScan = imageScan.replace("entity_id", entity.id);
                 // }
                 let degre =
-                scan.scan && scan.scan[0] && scan.scan[0].temperature_type
-                  ? scan.scan[0].temperature_type == "f"
+                  scan.scan && scan.scan[0] && scan.scan[0].temperature_type
+                    ? scan.scan[0].temperature_type == "f"
+                      ? scan.scan[0].temperature * (9 / 5) + 32
+                      : scan.scan[0].temperature
+                    : entity &&
+                      entity.setting &&
+                      entity.setting.length > 0 &&
+                      entity.setting[0].pivot.value == "f"
                     ? scan.scan[0].temperature * (9 / 5) + 32
-                    : scan.scan[0].temperature
-                  : entity &&
-                    entity.setting &&
-                    entity.setting.length > 0 &&
-                    entity.setting[0].pivot.value == "f"
-                  ? scan.scan[0].temperature * (9 / 5) + 32
-                  : scan.scan[0].temperature;
-                
+                    : scan.scan[0].temperature;
+
                 let scanUserTypeName =
-                  scan && scan.scan && scan.scan[0] && scan.scan[0].user_type && scan.scan[0].user_type.name
+                  scan &&
+                  scan.scan &&
+                  scan.scan[0] &&
+                  scan.scan[0].user_type &&
+                  scan.scan[0].user_type.name
                     ? scan.scan[0].user_type.name
                     : null;
                 let userUserTypeName =
                   scan.user &&
                   scan.user.current_entity &&
-                  scan.user.current_entity.user_type && 
+                  scan.user.current_entity.user_type &&
                   scan.user.current_entity.user_type.name
                     ? scan.user.current_entity.user_type.name
                     : null;
 
                 const scans = [];
                 for (let i = 0; i < scan.scan.length; i++) {
-                  const isHostDeletedUser = this.checkIfUserIsDeleted(scan.scan[i]?.user_host?.current_entity?.id)             
+                  const isHostDeletedUser = this.checkIfUserIsDeleted(
+                    scan.scan[i]?.user_host?.current_entity?.id
+                  );
                   const degree =
                     scan.scan && scan.scan[i] && scan.scan[i].temperature_type
                       ? scan.scan[i].temperature_type == "f"
@@ -650,56 +682,73 @@ export default {
                     scan_data_type: scan.scan[i].scan_data_type
                       ? scan.scan[i].scan_data_type
                       : "",
-                    notes: scan.scan[i].scan_data_type.id == 5 || scan.scan[i].scan_data_type.id == 8 ? '-' :
-                      scan.scan && scan.scan[i]
+                    notes:
+                      scan.scan[i].scan_data_type.id == 5 ||
+                      scan.scan[i].scan_data_type.id == 8
+                        ? "-"
+                        : scan.scan && scan.scan[i]
                         ? this.trimText(scan.scan[i].notes, false)
                         : "-",
                     originalVisitNotes:
                       scan.scan && scan.scan[i] ? scan.scan[i].notes : "-",
                     showingFullText: false,
-                    scan_time: scan.scan && scan.scan[i] ? scan.scan[i].scan_time : "-",
-                    Image: scan.scan[i].scan_data_type.id != 8 ? scan.scan[i].image ? scan.scan[i].image : null : null,
+                    scan_time:
+                      scan.scan && scan.scan[i] ? scan.scan[i].scan_time : "-",
+                    Image:
+                      scan.scan[i].scan_data_type.id != 8
+                        ? scan.scan[i].image
+                          ? scan.scan[i].image
+                          : null
+                        : null,
                     FirstName: scan.user ? scan.user.first_name : "-",
-                    device: scan.scan[i].device ? scan.scan[i].device.name : "-",
+                    device: scan.scan[i].device
+                      ? scan.scan[i].device.name
+                      : "-",
                     action: scan.scan[i].scan_data_type.name,
                     Area:
                       scan && scan.scan && scan.scan[i] && scan.scan[i].area
                         ? scan.scan[i].area.name
                         : "-",
-                    Host: // scan.scan_data_type_id == 5 ? '-' :
-                    isHostDeletedUser ? "Deleted User" :
-                      scan && scan.scan && scan.scan[i] && scan.scan[i].host
-                        ? scan.scan[i].user_host.deleted_at
-                          ? "-"
-                          : scan.scan[i].user_host.fullName +
-                            " (" +
-                            (scan.scan[i].user_host.current_entity
-                              ? scan.scan[i].user_host?.current_entity?.user_type?.name || '-'
-                              : "-") +
-                            ")"
-                        : "-",
+                    // scan.scan_data_type_id == 5 ? '-' :
+                    Host: isHostDeletedUser
+                      ? "Deleted User"
+                      : scan && scan.scan && scan.scan[i] && scan.scan[i].host
+                      ? scan.scan[i].user_host.deleted_at
+                        ? "-"
+                        : scan.scan[i].user_host.fullName +
+                          " (" +
+                          (scan.scan[i].user_host.current_entity
+                            ? scan.scan[i].user_host?.current_entity?.user_type
+                                ?.name || "-"
+                            : "-") +
+                          ")"
+                      : "-",
                     // 'checkedIn' => 1, 'checkedOut' => 2, 'signedIn' => 3, 'signedOut' => 4, 'denied' => 5, 'autoSignedOut' => 8, 'autoSignedIn' => 9
                     InputType:
-                      scan.scan && scan.scan[i].input_method.id == 6 
-                      ? "Kiosk Screen" : 
-                      (!["1", "2", "3", "4", "5", "8", "9"].includes(scan.scan[i].scan_data_type.id)
-                      // || (scan.scan[i].scan_data_type.id == 13 &&
-                      //     scan.scan[i].action_by.type == "User")
-                      ) ? "-"
-                        : scan.scan[i] ? 
-                        scan.scan[i].input_method.name // touch mode(id=6)
+                      scan.scan && scan.scan[i].input_method.id == 6
+                        ? "Kiosk Screen"
+                        : !["1", "2", "3", "4", "5", "8", "9"].includes(
+                            scan.scan[i].scan_data_type.id
+                          )
+                        ? // || (scan.scan[i].scan_data_type.id == 13 &&
+                          //     scan.scan[i].action_by.type == "User")
+                          "-"
+                        : scan.scan[i]
+                        ? scan.scan[i].input_method.name // touch mode(id=6)
                         : "-",
                     // don't show if visit status is expected(6), no show(7), added as expected(11),
                     Temperature:
                       // comp filled in(13), approved(14), or rejected(15)
                       scan.scan &&
                       ((scan.scan[i].scan_data_type.id == 6 &&
-                        scan.scan[i].journey_stage != "waiting_for_admin_approval") ||
+                        scan.scan[i].journey_stage !=
+                          "waiting_for_admin_approval") ||
                         scan.scan[i].scan_data_type.id == 7 ||
                         scan.scan[i].scan_data_type.id == 11 ||
                         scan.scan[i].scan_data_type.id == 13 ||
                         scan.scan[i].scan_data_type.id == 14 ||
-                        (scan.scan[i].scan_data_type.id == 5 && scan.user_id.includes('undefined')) ||
+                        (scan.scan[i].scan_data_type.id == 5 &&
+                          scan.user_id.includes("undefined")) ||
                         scan.scan[i].scan_data_type.id == 8 ||
                         scan.scan[i].scan_data_type.id == 15 ||
                         !degree)
@@ -713,18 +762,20 @@ export default {
                           entity.setting.length > 0 &&
                           entity.setting[0].pivot.value == "f"
                             ? " °F"
-                            : " °C"),  
-                    failedKey : scan.scan[i].failed_key,
+                            : " °C"),
+                    failedKey: scan.scan[i].failed_key,
                     // don't show if visit status is expected(6), no show(7), added as expected(11),
                     hasMask:
                       // comp filled in(13), approved(14), or rejected(15)
                       (scan.scan[i].scan_data_type.id == 6 &&
-                        scan.scan[i].journey_stage != "waiting_for_admin_approval") ||
+                        scan.scan[i].journey_stage !=
+                          "waiting_for_admin_approval") ||
                       scan.scan[i].scan_data_type.id == 7 ||
                       scan.scan[i].scan_data_type.id == 11 ||
                       scan.scan[i].scan_data_type.id == 13 ||
                       scan.scan[i].scan_data_type.id == 14 ||
-                      (scan.scan[i].scan_data_type.id == 5 && scan.user_id.includes('undefined'))||
+                      (scan.scan[i].scan_data_type.id == 5 &&
+                        scan.user_id.includes("undefined")) ||
                       scan.scan[i].scan_data_type.id == 8 ||
                       scan.scan[i].scan_data_type.id == 15
                         ? "-"
@@ -734,29 +785,38 @@ export default {
                         ? "No"
                         : "-",
                     Compliances:
-                      scan.scan[i].scan_data_type.id == 5 && scan.scan[i].haveDetails ? "expected" :
-                      scan.scan[i].scan_data_type.id == 5 || // denied
-                      scan.scan[i].scan_data_type.id == 8 || // auto signed out
-                      scan.scan[i].scan_data_type.id == 4 || // signed out
-                      scan.scan[i].scan_data_type.id == 13 || // comp filled in
-                      scan.scan[i].scan_data_type.id == 10 || // visit updated
-                      scan.scan[i].scan_data_type.id == 11 // added as expected
+                      scan.scan[i].scan_data_type.id == 5 &&
+                      scan.scan[i].haveDetails
+                        ? "expected"
+                        : scan.scan[i].scan_data_type.id == 5 || // denied
+                          scan.scan[i].scan_data_type.id == 8 || // auto signed out
+                          scan.scan[i].scan_data_type.id == 4 || // signed out
+                          scan.scan[i].scan_data_type.id == 13 || // comp filled in
+                          scan.scan[i].scan_data_type.id == 10 || // visit updated
+                          scan.scan[i].scan_data_type.id == 11 // added as expected
                         ? "-"
                         : scan.scan[i].haveDetails || scan.scan[i].haveDocument
-                        ? (scan.scan[i].scan_data_type.id == 6 ||
+                        ? scan.scan[i].scan_data_type.id == 6 ||
                           scan.scan[i].scan_data_type.id == 15 ||
                           scan.scan[i].scan_data_type.id == 7 ||
                           scan.scan[i].scan_data_type.id == 12 // visit deleted
                           ? "expected"
-                          : scan.scan[i].compliances)
+                          : scan.scan[i].compliances
                         : scan.scan[i].compliances,
-                    unit: scan.scan[i].scan_data_type.id == 5 ? '-' :
-                      scan.scan && scan.scan[i] && scan.scan[i].temperature_type
+                    unit:
+                      scan.scan[i].scan_data_type.id == 5
+                        ? "-"
+                        : scan.scan &&
+                          scan.scan[i] &&
+                          scan.scan[i].temperature_type
                         ? scan.scan[i].temperature_type
                         : entity.setting &&
                           entity.setting.length > 0 &&
                           entity.setting[0].pivot.value,
-                    deg: scan.scan[i].scan_data_type.id == 5 ? '-' : Math.round(degre * 10) / 10,
+                    deg:
+                      scan.scan[i].scan_data_type.id == 5
+                        ? "-"
+                        : Math.round(degre * 10) / 10,
                     defaultUnit:
                       scan.scan && scan.scan[i] && scan.scan[i].temperature_type
                         ? scan.scan[i].temperature_type == "f"
@@ -774,7 +834,7 @@ export default {
                         : entity.setting &&
                           entity.setting.length > 0 &&
                           entity.setting[0].pivot.value,
-                    vaccine_document: 
+                    vaccine_document:
                       scan.scan[i].scan_data_type.id == 5 ||
                       scan.scan[i].scan_data_type.id == 8 ||
                       scan.scan[i].scan_data_type.id == 9 ||
@@ -786,12 +846,15 @@ export default {
                         : scan.scan[i].haveDocument
                         ? scan.scan[i].userDocument.length > 0 &&
                           scan.scan[i].userDocument[0].pivot &&
-                          scan.scan[i].userDocument[0].pivot.metadata?.document_status
-                          ? scan.scan[i].userDocument[0].pivot.metadata.document_status
+                          scan.scan[i].userDocument[0].pivot.metadata
+                            ?.document_status
+                          ? scan.scan[i].userDocument[0].pivot.metadata
+                              .document_status
                           : scan.scan[i].metadata &&
                             scan.scan[i].metadata.checks &&
                             scan.scan[i].metadata.checks.length > 0 &&
-                            scan.scan[i].metadata.checks[0].type == "vaccine_document"
+                            scan.scan[i].metadata.checks[0].type ==
+                              "vaccine_document"
                           ? "Unchecked"
                           : "Not Applicable"
                         : "-",
@@ -816,17 +879,29 @@ export default {
                     //     : "Not Applicable"
                     //   : "-",
                     LastVaccine:
-                      scan.scan && scan.scan[i] ? scan.scan[i].userDocument[0] : "-",
-                    action_by: scan.scan[i].action_by ? scan.scan[i].action_by : "-",
-                    journey_stage: scan.scan[i].scan_data_type.id == 5 ? '-' : scan.scan[i].journey_stage_text,
-                    attendance_code: scan.scan[i].scan_data_type.id == 5 ? '-' :
-                      scan.scan[i].attendance_code && scan.scan[i].attendance_code.code
+                      scan.scan && scan.scan[i]
+                        ? scan.scan[i].userDocument[0]
+                        : "-",
+                    action_by: scan.scan[i].action_by
+                      ? scan.scan[i].action_by
+                      : "-",
+                    journey_stage:
+                      scan.scan[i].scan_data_type.id == 5
+                        ? "-"
+                        : scan.scan[i].journey_stage_text,
+                    attendance_code:
+                      scan.scan[i].scan_data_type.id == 5
+                        ? "-"
+                        : scan.scan[i].attendance_code &&
+                          scan.scan[i].attendance_code.code
                         ? `${scan.scan[i].attendance_code.code} (${scan.scan[i].attendance_code.description})`
                         : "-",
-                    reason: scan.scan[i].scan_data_type.id == 5 ? '-' :
-                      scan.scan[i].reason &&
-                      scan.scan[i].action_by &&
-                      scan.scan[i].action_by.reasonPresentName
+                    reason:
+                      scan.scan[i].scan_data_type.id == 5
+                        ? "-"
+                        : scan.scan[i].reason &&
+                          scan.scan[i].action_by &&
+                          scan.scan[i].action_by.reasonPresentName
                         ? `${scan.scan[i].reason.name} (${scan.scan[i].action_by.reasonPresentName})`
                         : scan.scan[i].reason && scan.scan[i].reason.name
                         ? scan.scan[i].reason.name
@@ -844,20 +919,70 @@ export default {
 
                 dd.push({
                   scans,
-                  haveExpectedPermittedUserType: scan.haveExpectedPermittedUserType,
+                  haveExpectedPermittedUserType:
+                    scan.haveExpectedPermittedUserType,
                   havePermittedUserType: scan.havePermittedUserType,
                   isGracePeriodExpired: scan.isGracePeriodExpired,
-                  scan_data_type: scan.scan_data_type ? scan.scan_data_type : "",
-                  RFID: isDeletedUser || (scan.scan_data_type_id == 5 && scan.user_id.includes('undefined'))  ? '-' : scan.user?.rf_ids?.length ? scan.user?.rf_ids : null,
-                  Email: isDeletedUser || (scan.scan_data_type_id == 5 && scan.user_id.includes('undefined')) ? '-' : scan.user ? scan.user.email : "",
-                  Phone: isDeletedUser || (scan.scan_data_type_id == 5 && scan.user_id.includes('undefined')) ? '-' : scan.user ? scan.user.phone : "",
-                  companyName: isDeletedUser || (scan.scan_data_type_id == 5 && scan.user_id.includes('undefined')) ? '-' : scan.user ? scan.user.company_name : "",
-                  vehicleRegistration: isDeletedUser || (scan.scan_data_type_id == 5 && scan.user_id.includes('undefined')) ? '-' : scan.user ? scan.user.vehicle_registration : "",
-                  visitNotes: scan.scan_data_type_id == 5 ? '-' : scan.notes ? this.trimText(scan.notes, false) : "-",
+                  scan_data_type: scan.scan_data_type
+                    ? scan.scan_data_type
+                    : "",
+                  RFID:
+                    isDeletedUser ||
+                    (scan.scan_data_type_id == 5 &&
+                      scan.user_id.includes("undefined"))
+                      ? "-"
+                      : scan.user?.rf_ids?.length
+                      ? scan.user?.rf_ids
+                      : null,
+                  Email:
+                    isDeletedUser ||
+                    (scan.scan_data_type_id == 5 &&
+                      scan.user_id.includes("undefined"))
+                      ? "-"
+                      : scan.user
+                      ? scan.user.email
+                      : "",
+                  Phone:
+                    isDeletedUser ||
+                    (scan.scan_data_type_id == 5 &&
+                      scan.user_id.includes("undefined"))
+                      ? "-"
+                      : scan.user
+                      ? scan.user.phone
+                      : "",
+                  companyName:
+                    isDeletedUser ||
+                    (scan.scan_data_type_id == 5 &&
+                      scan.user_id.includes("undefined"))
+                      ? "-"
+                      : scan.user
+                      ? scan.user.company_name
+                      : "",
+                  vehicleRegistration:
+                    isDeletedUser ||
+                    (scan.scan_data_type_id == 5 &&
+                      scan.user_id.includes("undefined"))
+                      ? "-"
+                      : scan.user
+                      ? scan.user.vehicle_registration
+                      : "",
+                  visitNotes:
+                    scan.scan_data_type_id == 5
+                      ? "-"
+                      : scan.notes
+                      ? this.trimText(scan.notes, false)
+                      : "-",
                   originalVisitNotes: scan.notes ? scan.notes : "-",
                   showingFullText: false,
                   faceID: scan.user ? scan.user.faceID : "",
-                  ID:  isDeletedUser || (scan.scan_data_type_id == 5 && scan.user_id.includes('undefined')) ? '-' : scan.user ? scan.user.user_user_id : "",
+                  ID:
+                    isDeletedUser ||
+                    (scan.scan_data_type_id == 5 &&
+                      scan.user_id.includes("undefined"))
+                      ? "-"
+                      : scan.user
+                      ? scan.user.user_user_id
+                      : "",
                   visit_id: scan.id,
                   user_id: scan.user_id,
                   user_type_id: scan.user_type_id,
@@ -867,25 +992,34 @@ export default {
                   Image: imageScan ? imageScan : null, // base64Img
                   // 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/640px-Image_created_with_a_mobile_phone.png'
                   Status: scan.scan_data_type ? scan.scan_data_type.name : "-",
-                  CurrentJourneyStage: scan.scan_data_type_id == 5 ? '-' : scan.scan.find(
-                    // stage of Expected or Rejected, else "-"
-                    (item) => item.scan_data_type.id == 6 || item.scan_data_type.id == 15
-                  )
-                    ? scan.scan.find((item) => item.scan_data_type.id == 6)
+                  CurrentJourneyStage:
+                    scan.scan_data_type_id == 5
+                      ? "-"
+                      : scan.scan.find(
+                          // stage of Expected or Rejected, else "-"
+                          (item) =>
+                            item.scan_data_type.id == 6 ||
+                            item.scan_data_type.id == 15
+                        )
                       ? scan.scan.find((item) => item.scan_data_type.id == 6)
-                          .journey_stage_text
-                      : scan.scan.find((item) => item.scan_data_type.id == 15)
-                          .journey_stage_text
-                    : scan.scan.find(
-                        (item) => item.scan_data_type.id == scan.scan_data_type.id
-                      )
-                    ? scan.scan.find(
-                        (item) => item.scan_data_type.id == scan.scan_data_type.id
-                      ).journey_stage_text
-                    : "-",
+                        ? scan.scan.find((item) => item.scan_data_type.id == 6)
+                            .journey_stage_text
+                        : scan.scan.find((item) => item.scan_data_type.id == 15)
+                            .journey_stage_text
+                      : scan.scan.find(
+                          (item) =>
+                            item.scan_data_type.id == scan.scan_data_type.id
+                        )
+                      ? scan.scan.find(
+                          (item) =>
+                            item.scan_data_type.id == scan.scan_data_type.id
+                        ).journey_stage_text
+                      : "-",
                   CurrentJourneyStageID: scan.scan.find(
                     // stage of Expected or Rejected, else "-"
-                    (item) => item.scan_data_type.id == 6 || item.scan_data_type.id == 15
+                    (item) =>
+                      item.scan_data_type.id == 6 ||
+                      item.scan_data_type.id == 15
                   )
                     ? scan.scan.find((item) => item.scan_data_type.id == 6)
                       ? scan.scan.find((item) => item.scan_data_type.id == 6)
@@ -893,16 +1027,32 @@ export default {
                       : scan.scan.find((item) => item.scan_data_type.id == 15)
                           .journey_stage
                     : scan.scan.find(
-                        (item) => item.scan_data_type.id == scan.scan_data_type.id
+                        (item) =>
+                          item.scan_data_type.id == scan.scan_data_type.id
                       )
                     ? scan.scan.find(
-                        (item) => item.scan_data_type.id == scan.scan_data_type.id
+                        (item) =>
+                          item.scan_data_type.id == scan.scan_data_type.id
                       ).journey_stage
                     : "-",
-                  FirstName: isDeletedUser ? 'Deleted' : scan.user ? scan.user.first_name : "-",
-                  LastName:  isDeletedUser ? 'User' : scan.user ? scan.user.last_name : "-",
+                  FirstName: isDeletedUser
+                    ? "Deleted"
+                    : scan.user
+                    ? scan.user.first_name
+                    : "-",
+                  LastName: isDeletedUser
+                    ? "User"
+                    : scan.user
+                    ? scan.user.last_name
+                    : "-",
                   entity_id: scan.entity_id,
-                  UserType:  scan.scan_data_type_id == 5 && scan.user_id.includes('undefined') ? 'Undefined' : scanUserTypeName ? scanUserTypeName : userUserTypeName,
+                  UserType:
+                    scan.scan_data_type_id == 5 &&
+                    scan.user_id.includes("undefined")
+                      ? "Undefined"
+                      : scanUserTypeName
+                      ? scanUserTypeName
+                      : userUserTypeName,
                   scan_data_type_id: scan.scan_data_type_id,
 
                   user_type:
@@ -932,21 +1082,26 @@ export default {
                         entity.setting[0].pivot.value == "f"
                           ? " °F"
                           : " °C"),
-                  failedKey : scan.scan[0].failed_key,
+                  failedKey: scan.scan[0].failed_key,
                   hasMask:
                     scan.scan[0].has_mask == 1
                       ? "Yes"
                       : scan.scan[0].has_mask == 0
                       ? "No"
                       : "-",
-                  ExpectedVisitTime:  scan.scan_data_type_id == 5 ? '-' : scan.expected_visit_time
-                    ? moment.utc(scan.expected_visit_time).tz(userTimezone)
-                    : scan.expected_visit_time,
+                  ExpectedVisitTime:
+                    scan.scan_data_type_id == 5
+                      ? "-"
+                      : scan.expected_visit_time
+                      ? moment.utc(scan.expected_visit_time).tz(userTimezone)
+                      : scan.expected_visit_time,
                   Arrival:
                     // Show if comp filled in(13) & input method is not dashboard(4))
                     // else don't show if scans contain expected(6), no show(7), or rejected(15)
                     scan.scan.find(
-                      (item) => item.scan_data_type.id == 13 && item.input_method.id != 4
+                      (item) =>
+                        item.scan_data_type.id == 13 &&
+                        item.input_method.id != 4
                     )
                       ? scan.signed_in
                         ? moment.utc(scan.signed_in).tz(userTimezone)
@@ -989,10 +1144,16 @@ export default {
                       : entity.setting &&
                         entity.setting.length > 0 &&
                         entity.setting[0].pivot.value,
-                  Date: moment.utc(scan.date).tz(userTimezone).format("YYYY-MM-DD"),
-                  Departure: scan.scan_data_type_id == 5 ? '-' : scan.signed_out
-                    ? moment.utc(scan.signed_out).tz(userTimezone)
-                    : "-",
+                  Date: moment
+                    .utc(scan.date)
+                    .tz(userTimezone)
+                    .format("YYYY-MM-DD"),
+                  Departure:
+                    scan.scan_data_type_id == 5
+                      ? "-"
+                      : scan.signed_out
+                      ? moment.utc(scan.signed_out).tz(userTimezone)
+                      : "-",
                   Data: scan,
                   vaccine_document:
                     scan.scan && scan.scan[0]
@@ -1002,18 +1163,27 @@ export default {
                         ? "-"
                         : scan.scan[0].userDocument.length > 0 &&
                           scan.scan[0].userDocument[0].pivot &&
-                          scan.scan[0].userDocument[0].pivot.metadata?.document_status
-                        ? scan.scan[0].userDocument[0].pivot.metadata.document_status
+                          scan.scan[0].userDocument[0].pivot.metadata
+                            ?.document_status
+                        ? scan.scan[0].userDocument[0].pivot.metadata
+                            .document_status
                         : scan.scan[0].metadata &&
                           scan.scan[0].metadata.checks &&
                           scan.scan[0].metadata.checks.length > 0 &&
-                          scan.scan[0].metadata.checks[0].type == "vaccine_document"
+                          scan.scan[0].metadata.checks[0].type ==
+                            "vaccine_document"
                         ? "Unchecked"
                         : "Not Applicable"
                       : "-",
-                  FullName:  isDeletedUser ? 'Deleted User' : scan.user ? scan.user.fullName : "-",
+                  FullName: isDeletedUser
+                    ? "Deleted User"
+                    : scan.user
+                    ? scan.user.fullName
+                    : "-",
                   LastVaccine:
-                    scan.scan && scan.scan[0] ? scan.scan[0].userDocument[0] : "-",
+                    scan.scan && scan.scan[0]
+                      ? scan.scan[0].userDocument[0]
+                      : "-",
 
                   // if visit status is Expected (id = 6) and no comp filled in OR visit status is "No show" OR visit status is "Rejected" -> show site only
                   site:
@@ -1021,20 +1191,26 @@ export default {
                       (!scans.find((item) => item.scan_data_type.id == 13) ||
                         scans.filter(
                           (item) =>
-                            item.scan_data_type.id == 13 && item.action_by.type == "Admin"
+                            item.scan_data_type.id == 13 &&
+                            item.action_by.type == "Admin"
                         ).length ==
-                          scans.filter((item) => item.scan_data_type.id == 13).length)) ||
+                          scans.filter((item) => item.scan_data_type.id == 13)
+                            .length)) ||
                     scan.scan_data_type.id == 7 ||
                     scan.scan_data_type.id == 16
                       ? scan.scan[0]?.area?.site?.name
-                      : (scan.scan[0]?.area ? scan.scan[0]?.area : "-")
+                      : (scan.scan[0]?.area
+                        ? scan.scan[0]?.area
+                        : "-")
                       ? scan.scan[0]?.area?.site?.name +
                         (scan.scan.find(
-                          (item) => item.scan_data_type.id == scan.scan_data_type.id
+                          (item) =>
+                            item.scan_data_type.id == scan.scan_data_type.id
                         )
                           ? " > " +
                             scan.scan.find(
-                              (item) => item.scan_data_type.id == scan.scan_data_type.id
+                              (item) =>
+                                item.scan_data_type.id == scan.scan_data_type.id
                             ).area?.name
                           : "")
                       : "",
@@ -1044,7 +1220,8 @@ export default {
                   case "f":
                     if (dd[dd.length - 1].unit == "c") {
                       dd[dd.length - 1].unit = "f";
-                      dd[dd.length - 1].deg = dd[dd.length - 1].deg * (9 / 5) + 32;
+                      dd[dd.length - 1].deg =
+                        dd[dd.length - 1].deg * (9 / 5) + 32;
                       dd[dd.length - 1].Temperature =
                         Math.round(dd[dd.length - 1].deg * 10) / 10 + " °F";
                     }
@@ -1052,14 +1229,16 @@ export default {
                   case "c":
                     if (dd[dd.length - 1].unit == "f") {
                       dd[dd.length - 1].unit = "c";
-                      dd[dd.length - 1].deg = (dd[dd.length - 1].deg - 32) * (5 / 9);
+                      dd[dd.length - 1].deg =
+                        (dd[dd.length - 1].deg - 32) * (5 / 9);
                       dd[dd.length - 1].Temperature =
                         Math.round(dd[dd.length - 1].deg * 10) / 10 + " °C";
                     }
                     break;
                   case "default":
                     dd[dd.length - 1].unit = "c";
-                    dd[dd.length - 1].deg = (dd[dd.length - 1].deg - 32) * (5 / 9);
+                    dd[dd.length - 1].deg =
+                      (dd[dd.length - 1].deg - 32) * (5 / 9);
                     return (dd[dd.length - 1].Temperature =
                       Math.round(dd[dd.length - 1].deg * 10) / 10 + " °C");
                   default:
@@ -1067,29 +1246,32 @@ export default {
                 }
                 // scans
                 dd[dd.length - 1].scans.map((scan) => {
-                  if(scan.deg)
-                  switch (this.selectedTempreture) {
-                    case "f":
-                      if (scan.unit == "c") {
-                        scan.unit = "f";
-                        scan.deg = scan.deg * (9 / 5) + 32;
-                        scan.Temperature = Math.round(scan.deg * 10) / 10 + " °F";
-                      }
-                      break;
-                    case "c":
-                      if (scan.unit == "f") {
-                        scan.unit = "c";
-                        scan.deg = (scan.deg - 32) * (5 / 9);
-                        scan.Temperature = Math.round(scan.deg * 10) / 10 + " °C";
-                      }
-                      break;
-                    case "default":
-                      scan.unit = scan.defaultUnitType;
-                      scan.deg = scan.defaultDeg;
-                      return (scan.Temperature = scan.defaultDeg + scan.defaultUnit);
-                    default:
-                      break;
-                  }
+                  if (scan.deg)
+                    switch (this.selectedTempreture) {
+                      case "f":
+                        if (scan.unit == "c") {
+                          scan.unit = "f";
+                          scan.deg = scan.deg * (9 / 5) + 32;
+                          scan.Temperature =
+                            Math.round(scan.deg * 10) / 10 + " °F";
+                        }
+                        break;
+                      case "c":
+                        if (scan.unit == "f") {
+                          scan.unit = "c";
+                          scan.deg = (scan.deg - 32) * (5 / 9);
+                          scan.Temperature =
+                            Math.round(scan.deg * 10) / 10 + " °C";
+                        }
+                        break;
+                      case "default":
+                        scan.unit = scan.defaultUnitType;
+                        scan.deg = scan.defaultDeg;
+                        return (scan.Temperature =
+                          scan.defaultDeg + scan.defaultUnit);
+                      default:
+                        break;
+                    }
                 });
               });
 
@@ -1347,14 +1529,16 @@ export default {
       if (value) {
         this.visitModalTitle = "Approve Visit Request";
       } else {
-        this.visitModalTitle = this.manageVisit ? "Manage Visit" : "Fill in Compliance";
+        this.visitModalTitle = this.manageVisit
+          ? "Manage Visit"
+          : "Fill in Compliance";
       }
     },
 
     getComplianceCreated(value) {
       // console.log("watch value", value);
       if (value && this.manageVisit)
-        this.dataGrid.refresh().then(function () {
+        this.dataGrid.refresh().then(function() {
           console.log("refreshed");
         });
       this.fetchUserCompliance({
@@ -1368,7 +1552,7 @@ export default {
 
     getModalClosed(value) {
       if (value)
-        this.dataGrid.refresh().then(function () {
+        this.dataGrid.refresh().then(function() {
           console.log("refreshed");
         });
     },
@@ -1377,7 +1561,9 @@ export default {
       if (value) {
         this.visitModalTitle = "Reject Visit Request";
       } else {
-        this.visitModalTitle = this.manageVisit ? "Manage Visit" : "Fill in Compliance";
+        this.visitModalTitle = this.manageVisit
+          ? "Manage Visit"
+          : "Fill in Compliance";
       }
     },
     getSocketDataToRefreshGrid(data) {
@@ -1448,9 +1634,15 @@ export default {
       if (
         this.dateRangeLocal.length > 0 &&
         this.dateRangeLocal[0] ==
-          moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD") &&
+          moment
+            .utc(new Date(Date.now()))
+            .tz(moment.tz.guess())
+            .format("YYYY-MM-DD") &&
         this.dateRangeLocal[1] ==
-          moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD")
+          moment
+            .utc(new Date(Date.now()))
+            .tz(moment.tz.guess())
+            .format("YYYY-MM-DD")
       )
         return false;
       return true;
@@ -1468,7 +1660,9 @@ export default {
             if (scan.scan[0])
               scan.scan.map((item) => {
                 if (item.image && !imageScan)
-                  imageScan = item.image_base64 ? item.image_base64 : item.image;
+                  imageScan = item.image_base64
+                    ? item.image_base64
+                    : item.image;
               });
             // if (imageScan !== null) {
             // imageScan = imageScan.replace("entity_id", entity.id);
@@ -1487,11 +1681,18 @@ export default {
                 : scan.scan[0].temperature;
 
             let scanUserTypeName =
-              scan && scan.scan && scan.scan[0] && scan.scan[0].user_type && scan.scan[0].user_type.name
+              scan &&
+              scan.scan &&
+              scan.scan[0] &&
+              scan.scan[0].user_type &&
+              scan.scan[0].user_type.name
                 ? scan.scan[0].user_type.name
                 : null;
             let userUserTypeName =
-              scan.user && scan.user.current_entity && scan.user.current_entity.user_type && scan.user.current_entity.user_type.name
+              scan.user &&
+              scan.user.current_entity &&
+              scan.user.current_entity.user_type &&
+              scan.user.current_entity.user_type.name
                 ? scan.user.current_entity.user_type.name
                 : null;
 
@@ -1532,7 +1733,8 @@ export default {
                   // comp filled in(13), approved(14), or rejected(15)
                   scan.scan &&
                   ((scan.scan[i].scan_data_type.id == 6 &&
-                    scan.scan[i].journey_stage != "waiting_for_admin_approval") ||
+                    scan.scan[i].journey_stage !=
+                      "waiting_for_admin_approval") ||
                     scan.scan[i].scan_data_type.id == 7 ||
                     scan.scan[i].scan_data_type.id == 11 ||
                     scan.scan[i].scan_data_type.id == 13 ||
@@ -1549,11 +1751,12 @@ export default {
                         ? " °F"
                         : " °C"),
                 // don't show if visit status is expected(6), no show(7), added as expected(11),
-                failedKey : scan.scan[i].failed_key,
+                failedKey: scan.scan[i].failed_key,
                 hasMask:
                   // comp filled in(13), approved(14), or rejected(15)
                   (scan.scan[i].scan_data_type.id == 6 &&
-                    scan.scan[i].journey_stage != "waiting_for_admin_approval") ||
+                    scan.scan[i].journey_stage !=
+                      "waiting_for_admin_approval") ||
                   scan.scan[i].scan_data_type.id == 7 ||
                   scan.scan[i].scan_data_type.id == 11 ||
                   scan.scan[i].scan_data_type.id == 13 ||
@@ -1613,12 +1816,15 @@ export default {
                     : scan.scan[i].haveDetails
                     ? scan.scan[i].userDocument.length > 0 &&
                       scan.scan[i].userDocument[0].pivot &&
-                      scan.scan[i].userDocument[0].pivot.metadata?.document_status
-                      ? scan.scan[i].userDocument[0].pivot.metadata.document_status
+                      scan.scan[i].userDocument[0].pivot.metadata
+                        ?.document_status
+                      ? scan.scan[i].userDocument[0].pivot.metadata
+                          .document_status
                       : scan.scan[i].metadata &&
                         scan.scan[i].metadata.checks &&
                         scan.scan[i].metadata.checks.length > 0 &&
-                        scan.scan[i].metadata.checks[0].type == "vaccine_document"
+                        scan.scan[i].metadata.checks[0].type ==
+                          "vaccine_document"
                       ? "Unchecked"
                       : "Not Applicable"
                     : "-",
@@ -1644,25 +1850,31 @@ export default {
                 //     : "Not Applicable"
                 //   : "-",
                 LastVaccine:
-                  scan.scan && scan.scan[i] ? scan.scan[i].userDocument[0] : "-",
+                  scan.scan && scan.scan[i]
+                    ? scan.scan[i].userDocument[0]
+                    : "-",
                 notes:
                   scan.scan && scan.scan[i]
                     ? this.trimText(scan.scan[i].notes, false)
                     : "-",
-                originalVisitNotes: scan.scan && scan.scan[i] ? scan.scan[i].notes : "-",
+                originalVisitNotes:
+                  scan.scan && scan.scan[i] ? scan.scan[i].notes : "-",
                 showingFullText: false,
-                scan_time: scan.scan && scan.scan[i] ? scan.scan[i].scan_time : "-",
+                scan_time:
+                  scan.scan && scan.scan[i] ? scan.scan[i].scan_time : "-",
               });
             }
 
             return {
               scans,
               scan_data_type: scan.scan_data_type ? scan.scan_data_type : "",
-              RFID:  scan.user?.rf_ids?.length ? scan.user?.rf_ids : null,
+              RFID: scan.user?.rf_ids?.length ? scan.user?.rf_ids : null,
               Email: scan.user ? scan.user.email : "",
               Phone: scan.user ? scan.user.phone : "",
               companyName: scan.user ? scan.user.company_name : "",
-              vehicleRegistration: scan.user ? scan.user.vehicle_registration : "",
+              vehicleRegistration: scan.user
+                ? scan.user.vehicle_registration
+                : "",
               visitNotes: scan.notes ? this.trimText(scan.notes, false) : "-",
               originalVisitNotes: scan.notes ? scan.notes : "-",
               showingFullText: false,
@@ -1679,7 +1891,8 @@ export default {
               Status: scan.scan_data_type ? scan.scan_data_type.name : "-",
               CurrentJourneyStage: scan.scan.find(
                 // stage of Expected or Rejected, else "-"
-                (item) => item.scan_data_type.id == 6 || item.scan_data_type.id == 15
+                (item) =>
+                  item.scan_data_type.id == 6 || item.scan_data_type.id == 15
               )
                 ? scan.scan.find((item) => item.scan_data_type.id == 6)
                   ? scan.scan.find((item) => item.scan_data_type.id == 6)
@@ -1724,7 +1937,7 @@ export default {
                     entity.setting[0].pivot.value == "f"
                       ? " °F"
                       : " °C"),
-              failedKey : scan.scan[0].failed_key,
+              failedKey: scan.scan[0].failed_key,
               hasMask:
                 scan.scan[0].has_mask == 1
                   ? "Yes"
@@ -1741,7 +1954,8 @@ export default {
                 // Show if comp filled in(13) & input method is not dashboard(4))
                 // else don't show if scans contain expected(6), no show(7), or rejected(15)
                 scan.scan.find(
-                  (item) => item.scan_data_type.id == 13 && item.input_method.id != 4
+                  (item) =>
+                    item.scan_data_type.id == 13 && item.input_method.id != 4
                 )
                   ? scan.signed_in
                     ? moment
@@ -1790,7 +2004,10 @@ export default {
                   : entity.setting &&
                     entity.setting.length > 0 &&
                     entity.setting[0].pivot.value,
-              Date: moment.utc(scan.date).tz(userTimezone).format("YYYY-MM-DD"),
+              Date: moment
+                .utc(scan.date)
+                .tz(userTimezone)
+                .format("YYYY-MM-DD"),
               Departure: scan.signed_out
                 ? moment
                     .utc(scan.signed_out)
@@ -1806,8 +2023,10 @@ export default {
                     ? "-"
                     : scan.scan[0].userDocument.length > 0 &&
                       scan.scan[0].userDocument[0].pivot &&
-                      scan.scan[0].userDocument[0].pivot.metadata?.document_status
-                    ? scan.scan[0].userDocument[0].pivot.metadata.document_status
+                      scan.scan[0].userDocument[0].pivot.metadata
+                        ?.document_status
+                    ? scan.scan[0].userDocument[0].pivot.metadata
+                        .document_status
                     : scan.scan[0].metadata &&
                       scan.scan[0].metadata.checks &&
                       scan.scan[0].metadata.checks.length > 0 &&
@@ -1816,7 +2035,8 @@ export default {
                     : "Not Applicable"
                   : "-",
               FullName: scan.user ? scan.user.fullName : "-",
-              LastVaccine: scan.scan && scan.scan[0] ? scan.scan[0].userDocument[0] : "-",
+              LastVaccine:
+                scan.scan && scan.scan[0] ? scan.scan[0].userDocument[0] : "-",
 
               // if visit status is Expected (id = 6) and not comp filled in OR visit status is "No show" OR visit status is "Rejected" -> show site only
               site:
@@ -1824,20 +2044,25 @@ export default {
                   (!scan.scan.find((item) => item.scan_data_type.id == 13) ||
                     scan.scan.filter(
                       (item) =>
-                        item.scan_data_type.id == 13 && item.action_by.type == "Admin"
+                        item.scan_data_type.id == 13 &&
+                        item.action_by.type == "Admin"
                     ).length ==
-                      scan.scan.filter((item) => item.scan_data_type.id == 13).length)) ||
+                      scan.scan.filter((item) => item.scan_data_type.id == 13)
+                        .length)) ||
                 scan.scan_data_type.id == 7 ||
                 scan.scan_data_type.id == 16
                   ? scan.scan[0].area.site.name
-                  : (scan.scan[0].area ? scan.scan[0].area : "-")
+                  : (scan.scan[0].area
+                    ? scan.scan[0].area
+                    : "-")
                   ? scan.scan[0].area.site.name +
                     (scan.scan.find(
                       (item) => item.scan_data_type.id == scan.scan_data_type.id
                     )
                       ? " > " +
                         scan.scan.find(
-                          (item) => item.scan_data_type.id == scan.scan_data_type.id
+                          (item) =>
+                            item.scan_data_type.id == scan.scan_data_type.id
                         ).area.name
                       : "")
                   : "",
@@ -1853,9 +2078,11 @@ export default {
       return this.$refs[this.dataGridRef].instance;
     },
     subGrid() {
-      return this.focusedComponent ? this.focusedComponent : this.$refs[this.subGridRef].instance;
+      return this.focusedComponent
+        ? this.focusedComponent
+        : this.$refs[this.subGridRef].instance;
     },
-    availableHours: function () {
+    availableHours: function() {
       let todayDate = new Date(
         new Date().toLocaleString("en-US", {
           timeZone: this.preRegTimeZone,
@@ -1868,14 +2095,15 @@ export default {
         const arr = this.range(cTime, 23);
         const hrsArr = [];
         arr.map((hours) => {
-          if (!hrsArr.includes(hours % 12)) hrsArr.push(hours % 12 ? hours % 12 : 0);
+          if (!hrsArr.includes(hours % 12))
+            hrsArr.push(hours % 12 ? hours % 12 : 0);
         });
         return hrsArr;
       }
       return this.range(0, 23);
     },
 
-    availableMinuts: function () {
+    availableMinuts: function() {
       let todayDate = new Date(
         new Date().toLocaleString("en-US", {
           timeZone: this.preRegTimeZone,
@@ -2106,7 +2334,11 @@ export default {
             for (let ii = 0; ii < site.items[i].items.length; ii++) {
               areas.push(site.items[i].items[ii].value);
               if (site.items[i].items[ii].items)
-                for (let iii = 0; iii < site.items[i].items[ii].items.length; iii++) {
+                for (
+                  let iii = 0;
+                  iii < site.items[i].items[ii].items.length;
+                  iii++
+                ) {
                   areas.push(site.items[i].items[ii].items[iii].value);
                   if (site.items[i].items[ii].items[iii].items)
                     for (
@@ -2114,7 +2346,9 @@ export default {
                       iiii < site.items[i].items[ii].items[iii].items.length;
                       iiii++
                     ) {
-                      areas.push(site.items[i].items[ii].items[iii].items[iiii].value);
+                      areas.push(
+                        site.items[i].items[ii].items[iii].items[iiii].value
+                      );
                     }
                 }
             }
@@ -2142,7 +2376,11 @@ export default {
                                   ? item3.items.map((item4) => {
                                       return {
                                         text: item4.text,
-                                        value: ["Area", "contains", [item4.value]],
+                                        value: [
+                                          "Area",
+                                          "contains",
+                                          [item4.value],
+                                        ],
                                         items: item4.items
                                           ? item4.items.map((item5) => {
                                               return {
@@ -2245,7 +2483,11 @@ export default {
       "selectComplianceCreated",
       "resendUserCompliance",
     ]),
-    ...mapActions("users", ["fetchDocuments", "updateUserAction", "addUserWalkin"]),
+    ...mapActions("users", [
+      "fetchDocuments",
+      "updateUserAction",
+      "addUserWalkin",
+    ]),
     ...mapActions("preRegistration", [
       "setVisitApproved",
       "setVisitRejected",
@@ -2260,30 +2502,30 @@ export default {
     focusChanged(e) {
       if (e.rowIndex === -1) return;
       if (this.focusedComponent && this.focusedComponent != e.component) {
-        this.focusedComponent.option('focusedRowIndex', -1);
+        this.focusedComponent.option("focusedRowIndex", -1);
       }
       this.focusedComponent = e.component;
     },
     editRow(data) {
-      console.log('editRow', data);
-    // Use the DevExtreme DataGrid's API to start editing the row
-    data.component.editRow(data.rowIndex);
-  },
-  startEdit(data) {
-    data.component.editRow(data.rowIndex);
-    data.component.option("focusedRowIndex", data.rowIndex);
-    data.isEditing = true;
-    Vue.set(data, 'isEditing', true);
-    this.editingVisitId = data.data.visit_id;
-    console.log('editRow', data);
-  },
-  saveRow(data) {
-    this.dataGrid.saveEditData(data.key);
-  },
-  cancelEdit(data) {
-    this.dataGrid.cancelEditData(data.key);
-    this.editingVisitId = null;
-  },
+      console.log("editRow", data);
+      // Use the DevExtreme DataGrid's API to start editing the row
+      data.component.editRow(data.rowIndex);
+    },
+    startEdit(data) {
+      data.component.editRow(data.rowIndex);
+      data.component.option("focusedRowIndex", data.rowIndex);
+      data.isEditing = true;
+      Vue.set(data, "isEditing", true);
+      this.editingVisitId = data.data.visit_id;
+      console.log("editRow", data);
+    },
+    saveRow(data) {
+      this.dataGrid.saveEditData(data.key);
+    },
+    cancelEdit(data) {
+      this.dataGrid.cancelEditData(data.key);
+      this.editingVisitId = null;
+    },
     onInitialized(e) {
       e.component.option("stateStoring", { ignoreColumnOptionNames: [] });
     },
@@ -2292,14 +2534,17 @@ export default {
       this.selectedRowsData = e.selectedRowsData
         ?.filter(this.checkIfSelectable)
         ?.map((user) => {
-          //Check if there is any expected scan in scans list 
+          //Check if there is any expected scan in scans list
           //Note: if user answered the compliances withing grace period ,the expected scan will not be the first scan on the list
-          const isExpectedScanExistIndex = user.scans.findIndex(scan => scan?.scan_data_type?.id == '6')
+          const isExpectedScanExistIndex = user.scans.findIndex(
+            (scan) => scan?.scan_data_type?.id == "6"
+          );
 
           //check if user has expected visit on same day
-          const isExpectedToday = user.ExpectedVisitTime && moment(user.ExpectedVisitTime).isValid() 
-            ? user.ExpectedVisitTime.isSame(new Date(), "day")
-            : null;
+          const isExpectedToday =
+            user.ExpectedVisitTime && moment(user.ExpectedVisitTime).isValid()
+              ? user.ExpectedVisitTime.isSame(new Date(), "day")
+              : null;
           let expectedAreaId = "",
             expectedUserTypeId = "",
             expectedSiteId = "";
@@ -2308,10 +2553,11 @@ export default {
           const signedOutAreaId = isSignedOut && user.area.id;
           const signedOutUserTypeId = isSignedOut && user.user_type.id;
 
-          if(isExpectedScanExistIndex >= 0 && isExpectedToday){
+          if (isExpectedScanExistIndex >= 0 && isExpectedToday) {
             expectedAreaId = user?.area?.id;
             expectedSiteId = user?.area?.site_id;
-            expectedUserTypeId = user.scans[isExpectedScanExistIndex].Data.user_type_id
+            expectedUserTypeId =
+              user.scans[isExpectedScanExistIndex].Data.user_type_id;
           }
           return {
             expectedUserTypeId: expectedUserTypeId ?? null,
@@ -2321,7 +2567,7 @@ export default {
             signedOutUserTypeId: signedOutUserTypeId ?? null,
             id: user?.user_id,
             user_type_id: user?.user?.user_type_id,
-            visit_id: user.visit_id
+            visit_id: user.visit_id,
           };
         });
       this.noOfSelectedRows = this.selectedRowsData?.length;
@@ -2355,7 +2601,7 @@ export default {
       const sameUserType = rows.every(
         (row, _, arr) => row.user_type_id === arr[0].user_type_id
       );
-      
+
       const sameSite = rows.every(
         (row, _, arr) => row.area.site_id === arr[0].area.site_id
       );
@@ -2364,12 +2610,22 @@ export default {
 
       rows.map((row) => {
         if (row.Data.scan.find((item) => item.scan_data_type.id == 6)) {
-          const scan = row.Data.scan.find((item) => item.scan_data_type.id == 6);
-          allSiteAndArea.push({areaId: scan.area.id, siteId: scan.area.site_id});
+          const scan = row.Data.scan.find(
+            (item) => item.scan_data_type.id == 6
+          );
+          allSiteAndArea.push({
+            areaId: scan.area.id,
+            siteId: scan.area.site_id,
+          });
         }
         if (row.Data.scan.find((item) => item.scan_data_type.id == 15)) {
-          const scan = row.Data.scan.find((item) => item.scan_data_type.id == 15);
-          allSiteAndArea.push({areaId: scan.area.id, siteId: scan.area.site_id});
+          const scan = row.Data.scan.find(
+            (item) => item.scan_data_type.id == 15
+          );
+          allSiteAndArea.push({
+            areaId: scan.area.id,
+            siteId: scan.area.site_id,
+          });
         }
       });
 
@@ -2408,7 +2664,8 @@ export default {
         } else if (row.CurrentJourneyStageID == "waiting_for_admin_approval") {
           adminApproval = true;
         } else if (
-          row.CurrentJourneyStageID == "waiting_for_admin_approval_compliance_failed"
+          row.CurrentJourneyStageID ==
+          "waiting_for_admin_approval_compliance_failed"
         ) {
           adminApprovalCompFailed = true;
         } else if (row.CurrentJourneyStageID == "ready_to_sign_in") {
@@ -2435,24 +2692,28 @@ export default {
           } else if (compliancePending && preRegApprovalReq) {
             row.actions = ["Delete", "Sign in/out"];
             if (sameSite) row.actions.push("Edit");
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (complianceFailed && preRegAllowed) {
             row.actions = ["Delete", "Resend compliance", "Sign in/out"];
             if (sameSite) row.actions.push("Edit");
           } else if (complianceFailed && preRegApprovalReq) {
             row.actions = ["Delete", "Resend compliance", "Sign in/out"];
             if (sameSite) row.actions.push("Edit");
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (adminApproval && preRegApprovalReq) {
             row.actions = ["Delete", "Sign in/out"];
             if (sameSite) row.actions.push("Edit");
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (adminApproval && preRegAllowed) {
             row.actions = [];
           } else if (adminApprovalCompFailed && preRegApprovalReq) {
             row.actions = ["Delete", "Resend compliance", "Sign in/out"];
             if (sameSite) row.actions.push("Edit");
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (adminApprovalCompFailed && preRegAllowed) {
             row.actions = [];
           } else if (readySignIn && preRegAllowed) {
@@ -2468,20 +2729,24 @@ export default {
             row.actions = ["Sign in/out"];
           } else if (compliancePending && preRegApprovalReq) {
             row.actions = ["Sign in/out"];
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (complianceFailed && preRegAllowed) {
             row.actions = ["Resend compliance", "Sign in/out"];
           } else if (complianceFailed && preRegApprovalReq) {
             row.actions = ["Resend compliance", "Sign in/out"];
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (adminApproval && preRegApprovalReq) {
             row.actions = ["Sign in/out"];
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (adminApproval && preRegAllowed) {
             row.actions = [];
           } else if (adminApprovalCompFailed && preRegApprovalReq) {
             row.actions = ["Resend compliance", "Sign in/out"];
-            if (sameUserType && sameSiteAndArea) row.actions.push("Manage visit");
+            if (sameUserType && sameSiteAndArea)
+              row.actions.push("Manage visit");
           } else if (adminApprovalCompFailed && preRegAllowed) {
             row.actions = [];
           } else if (readySignIn && preRegAllowed) {
@@ -2506,18 +2771,24 @@ export default {
         this.commonActions = actionsArray.reduce((prev, curr) =>
           prev.filter((action) => curr?.includes(action))
         );
-        console.log('commonActions', this.commonActions);
+        console.log("commonActions", this.commonActions);
       }
     },
     checkIfSelectable(item) {
-      return item?.user?.is_active == "1" && !item.isDeletedUser && !item.user_id?.includes('undefined');
+      return (
+        item?.user?.is_active == "1" &&
+        !item.isDeletedUser &&
+        !item.user_id?.includes("undefined")
+      );
     },
     isSelectAll(dataGrid) {
       const currentVisibleRows = dataGrid?.getVisibleRows();
       let selectableRows = currentVisibleRows?.filter((item) =>
         this.checkIfSelectable(item.data)
       );
-      selectableRows = selectableRows.filter(item => !this.disableCheckbox(item.data));
+      selectableRows = selectableRows.filter(
+        (item) => !this.disableCheckbox(item.data)
+      );
 
       let selectedRowKeys = dataGrid.option("selectedRowKeys");
 
@@ -2532,14 +2803,21 @@ export default {
       const deselectableRows = currentVisibleRows
         ?.filter((row) => row?.data?.user?.is_active == "0")
         ?.map((row) => {
-          return { visit_id: row.data?.visit_id, user_id: row?.data?.user?.user_id };
+          return {
+            visit_id: row.data?.visit_id,
+            user_id: row?.data?.user?.user_id,
+          };
         });
 
-      deselectableRows.concat(currentVisibleRows.filter(item => this.disableCheckbox(item.data)));
+      deselectableRows.concat(
+        currentVisibleRows.filter((item) => this.disableCheckbox(item.data))
+      );
 
       if (visibleSelectedCount == 0) dataGrid?.deselectAll();
-      else if (visibleSelectedCount == selectableRows?.length) dataGrid.selectAll();
-      else if (deselectableRows?.length) dataGrid?.deselectRows(deselectableRows);
+      else if (visibleSelectedCount == selectableRows?.length)
+        dataGrid.selectAll();
+      else if (deselectableRows?.length)
+        dataGrid?.deselectRows(deselectableRows);
       //Get previously selected row count on the current page only
       // const previousSelectedRowKeysOnCurrentPage = selectableRows?.filter(row=>{
       //   const indx = this.previousSelectedRowKeys?.findIndex(item=> item.visit_id == row.data.visit_id )
@@ -2689,7 +2967,9 @@ export default {
         //   moment.utc(this.timeValue).format("HH:mm:ss")
         // );
 
-        const selectedDateStamp = Date.parse(moment(this.dateValue).format("YYYY-MM-DD"));
+        const selectedDateStamp = Date.parse(
+          moment(this.dateValue).format("YYYY-MM-DD")
+        );
         let selectedDate;
         if (this.daysDiff != 0)
           selectedDate = new Date(
@@ -2713,7 +2993,7 @@ export default {
             this.$bvModal.hide("edit_delete_visit_modal");
             this.isLoading = false;
             this.changeVisitReason = "";
-            this.dataGrid.refresh().then(function () {
+            this.dataGrid.refresh().then(function() {
               console.log("refreshed");
             });
           })
@@ -2731,7 +3011,7 @@ export default {
             this.$bvModal.hide("edit_delete_visit_modal");
             this.isLoading = false;
             this.changeVisitReason = "";
-            this.dataGrid.refresh().then(function () {
+            this.dataGrid.refresh().then(function() {
               console.log("refreshed");
             });
           })
@@ -2799,7 +3079,9 @@ export default {
     },
 
     showFillInComp(data) {
-      const expectedVisit = data.scans.find((item) => item.scan_data_type.id == 6);
+      const expectedVisit = data.scans.find(
+        (item) => item.scan_data_type.id == 6
+      );
       // data.scan_data_type.id == 6;
       // console.log("expectedVisit", expectedVisit, data);
       if (
@@ -2823,7 +3105,9 @@ export default {
       }
     },
     showCheckInBtn(data) {
-      const expectedVisit = data.scans.find((item) => item.scan_data_type.id == 6);
+      const expectedVisit = data.scans.find(
+        (item) => item.scan_data_type.id == 6
+      );
       return expectedVisit ? false : true;
     },
     editDeleteVisit(data, isEdit) {
@@ -2837,7 +3121,9 @@ export default {
       this.fullName = data.FullName;
       this.preRegTimeZone = data.area.site.timezone;
 
-      let utcDate = new Date(new Date().toLocaleString("en-US", { timeZone: "UTC" }));
+      let utcDate = new Date(
+        new Date().toLocaleString("en-US", { timeZone: "UTC" })
+      );
       let tzDate = new Date(
         new Date().toLocaleString("en-US", {
           timeZone: this.preRegTimeZone,
@@ -2866,13 +3152,16 @@ export default {
       }, 500);
     },
     showManageVisitBtn(data) {
-      console.log(data)
+      console.log(data);
       const expectedOrRejectedVisit = data.scans.find(
         (item) =>
           item.scan_data_type.id == 6 ||
-          (item.scan_data_type.id == 15 && item.journey_stage_id == "rejected_by_admin") // grace period not over
+          (item.scan_data_type.id == 15 &&
+            item.journey_stage_id == "rejected_by_admin") // grace period not over
       );
-      const noShowVisit = data.scans.find((item) => item.scan_data_type.id == 7); // check grace period
+      const noShowVisit = data.scans.find(
+        (item) => item.scan_data_type.id == 7
+      ); // check grace period
 
       if (
         expectedOrRejectedVisit &&
@@ -2892,12 +3181,22 @@ export default {
     },
     resetDate() {
       this.dateRange = [
-        moment(new Date().setHours(0, 0, 0, 0)).utc().format("YYYY-MM-DD HH:mm:ss"),
-        moment(new Date().setHours(23, 59, 59, 999)).utc().format("YYYY-MM-DD HH:mm:ss"),
+        moment(new Date().setHours(0, 0, 0, 0))
+          .utc()
+          .format("YYYY-MM-DD HH:mm:ss"),
+        moment(new Date().setHours(23, 59, 59, 999))
+          .utc()
+          .format("YYYY-MM-DD HH:mm:ss"),
       ];
       this.dateRangeLocal = [
-        moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD"),
-        moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD"),
+        moment
+          .utc(new Date(Date.now()))
+          .tz(moment.tz.guess())
+          .format("YYYY-MM-DD"),
+        moment
+          .utc(new Date(Date.now()))
+          .tz(moment.tz.guess())
+          .format("YYYY-MM-DD"),
       ];
       this.dateChanged();
     },
@@ -2936,7 +3235,10 @@ export default {
               // && value.columns[i].visibleIndex == 19
             ) {
               value.columns[i].visibleIndex = 6;
-            } else if (value.columns[i].dataField == "UserData" && !this.showUserData) {
+            } else if (
+              value.columns[i].dataField == "UserData" &&
+              !this.showUserData
+            ) {
               value.columns[i].visible = false;
             }
             // value.columns[i].filterValues = null;
@@ -3011,10 +3313,13 @@ export default {
     },
     calculateActionBy(rowData) {
       let actionBy =
-        rowData.action_by && rowData.scan_data_type.id != 6 ? rowData.action_by : "-";
+        rowData.action_by && rowData.scan_data_type.id != 6
+          ? rowData.action_by
+          : "-";
       try {
         const type = actionBy.type;
-        if (type == "Admin" || type == "admin") return type + " - " + actionBy.fullName;
+        if (type == "Admin" || type == "admin")
+          return type + " - " + actionBy.fullName;
         else return type ? type : "-";
       } catch (e) {
         return "-";
@@ -3022,7 +3327,10 @@ export default {
     },
     changeFullText(data, sub) {
       // console.log('changeFullText', data.id);
-      const newNotes = this.trimText(data.originalVisitNotes, !data.showingFullText);
+      const newNotes = this.trimText(
+        data.originalVisitNotes,
+        !data.showingFullText
+      );
       if (sub) {
         data.notes = newNotes;
         data.showingFullText = !data.showingFullText;
@@ -3073,7 +3381,7 @@ export default {
     getCurrentReason(rowData) {
       if (rowData.scans) {
         const reasonExist = rowData.scans[0];
-        return reasonExist ? reasonExist.reason : '-';
+        return reasonExist ? reasonExist.reason : "-";
       }
     },
     validateUser(e) {
@@ -3102,7 +3410,12 @@ export default {
     },
     validateEmail(e) {
       // console.log("validateEmail", this.isWalkinUser, this.isSystemUser, e);
-      if (!this.isWalkinUser && this.isSystemUser && !e.value && !e.data.Phone) {
+      if (
+        !this.isWalkinUser &&
+        this.isSystemUser &&
+        !e.value &&
+        !e.data.Phone
+      ) {
         // console.log('failed');
         return false;
       }
@@ -3122,21 +3435,33 @@ export default {
     },
     dateChanged() {
       if (this.dateRangeLocal[0])
-        this.dateRange[0] = moment(new Date(this.dateRangeLocal[0] + "T00:00:00.000"))
+        this.dateRange[0] = moment(
+          new Date(this.dateRangeLocal[0] + "T00:00:00.000")
+        )
           .utc()
           .format("YYYY-MM-DD HH:mm:ss");
       if (this.dateRangeLocal[1])
-        this.dateRange[1] = moment(new Date(this.dateRangeLocal[1] + "T23:59:59.999"))
+        this.dateRange[1] = moment(
+          new Date(this.dateRangeLocal[1] + "T23:59:59.999")
+        )
           .utc()
           .format("YYYY-MM-DD HH:mm:ss");
       // console.log(this.dateRange[0], this.dateRange[1]);
       if (this.dateRangeLocal.length == 0 || !this.dateRangeLocal[0]) {
         (this.dateRangeLocal = [
-          moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD"),
-          moment.utc(new Date(Date.now())).tz(moment.tz.guess()).format("YYYY-MM-DD"),
+          moment
+            .utc(new Date(Date.now()))
+            .tz(moment.tz.guess())
+            .format("YYYY-MM-DD"),
+          moment
+            .utc(new Date(Date.now()))
+            .tz(moment.tz.guess())
+            .format("YYYY-MM-DD"),
         ]),
           (this.dateRange = [
-            moment(new Date().setHours(0, 0, 0, 0)).utc().format("YYYY-MM-DD HH:mm:ss A"),
+            moment(new Date().setHours(0, 0, 0, 0))
+              .utc()
+              .format("YYYY-MM-DD HH:mm:ss A"),
             moment(new Date().setHours(23, 59, 59, 999))
               .utc()
               .format("YYYY-MM-DD HH:mm:ss A"),
@@ -3174,7 +3499,7 @@ export default {
         this.multipleFilters.push(this.finalFilterObject);
         // console.log(this.finalFilterObject);
       }
-      this.dataGrid.refresh().then(function () {
+      this.dataGrid.refresh().then(function() {
         console.log("refreshed");
       });
     },
@@ -3184,7 +3509,8 @@ export default {
       const columnNames = this.dataGrid.getVisibleColumns();
       const columns = [];
       for (let i = 0; i < columnNames.length; i++) {
-        if (columnNames[i].allowExporting) columns.push(columnNames[i].dataField);
+        if (columnNames[i].allowExporting)
+          columns.push(columnNames[i].dataField);
       }
       this.exportJobBE({
         type: e.itemData,
@@ -3202,7 +3528,7 @@ export default {
       e.event.preventDefault();
       this.$bvModal.show("dashboardAction");
       this.setData(e.row.data.Data);
-      this.dataGrid.refresh().then(function () {
+      this.dataGrid.refresh().then(function() {
         console.log("refreshed");
       });
     },
@@ -3216,7 +3542,9 @@ export default {
       this.selectComplianceCreated(null);
       this.visitRejected = false;
       this.visitApproved = false;
-      this.visitModalTitle = manageVisit ? "Manage Visit" : "Fill in Compliance";
+      this.visitModalTitle = manageVisit
+        ? "Manage Visit"
+        : "Fill in Compliance";
       this.manageVisit = manageVisit;
       this.visitData = data;
       // console.log("data", data);
@@ -3228,12 +3556,17 @@ export default {
       this.areaId = data.area.id;
       const rejectedVisit = data.scans.find(
         (item) =>
-          item.scan_data_type.id == 15 && item.journey_stage_id == "rejected_by_admin"
+          item.scan_data_type.id == 15 &&
+          item.journey_stage_id == "rejected_by_admin"
       );
 
-      const approvedVisit = data.scans.find((item) => item.scan_data_type.id == 14);
+      const approvedVisit = data.scans.find(
+        (item) => item.scan_data_type.id == 14
+      );
 
-      const expectedVisit = data.scans.find((item) => item.scan_data_type.id == 6);
+      const expectedVisit = data.scans.find(
+        (item) => item.scan_data_type.id == 6
+      );
 
       if (
         data.user_type.pre_registration_method ==
@@ -3274,7 +3607,8 @@ export default {
       });
     },
     openVisitNotes(visit_id, visitNotes) {
-      this.visitNotes = this.visitNotesCopy = visitNotes !== "-" ? visitNotes : "";
+      this.visitNotes = this.visitNotesCopy =
+        visitNotes !== "-" ? visitNotes : "";
       this.visit_id = visit_id;
       this.$bvModal.show("visitNotes");
     },
@@ -3285,7 +3619,7 @@ export default {
         visit_id: this.visit_id,
         notes: this.visitNotes,
       });
-      this.dataGrid.refresh().then(function () {
+      this.dataGrid.refresh().then(function() {
         console.log("refreshed");
       });
       this.$bvModal.hide("visitNotes");
@@ -3377,7 +3711,11 @@ export default {
     },
     getScanTime(createdAt) {
       let userTimezone = moment.tz.guess();
-      if (createdAt) return moment.utc(createdAt).tz(userTimezone).format("hh:mm");
+      if (createdAt)
+        return moment
+          .utc(createdAt)
+          .tz(userTimezone)
+          .format("hh:mm");
       return "";
     },
     async exportPDF() {
@@ -3393,7 +3731,8 @@ export default {
       const columnNames = this.dataGrid.getVisibleColumns();
       const columns = [];
       for (let i = 0; i < columnNames.length; i++) {
-        if (columnNames[i].allowExporting) columns.push(columnNames[i].dataField);
+        if (columnNames[i].allowExporting)
+          columns.push(columnNames[i].dataField);
       }
       // console.log("ff", columns);
       const doc = new jsPDF("landscape");
@@ -3427,7 +3766,14 @@ export default {
             data.cell.section === "body" &&
             data.row.raw[0] != null
           ) {
-            doc.addImage(data.row.raw[0], "JPEG", data.cell.x + 2, data.cell.y + 2, 5, 5);
+            doc.addImage(
+              data.row.raw[0],
+              "JPEG",
+              data.cell.x + 2,
+              data.cell.y + 2,
+              5,
+              5
+            );
           }
         },
       });
@@ -3523,12 +3869,12 @@ export default {
       else if (e.itemData == "CSV") this.exportCSV();
       else if (e.itemData == "PDF") this.exportPDF();
     },
-    onCellPrepared(e){
-      if(e.rowType === "data" && e.column.command === "edit") {  
-        if(e.row.data?.user?.current_entity?.is_active == 0){
-          e.cellElement.innerText = " - "
-        }  
-      }  
+    onCellPrepared(e) {
+      if (e.rowType === "data" && e.column.command === "edit") {
+        if (e.row.data?.user?.current_entity?.is_active == 0) {
+          e.cellElement.innerText = " - ";
+        }
+      }
     },
     // editStart(e) {
     //   console.log("edit start", e);
@@ -3574,10 +3920,18 @@ export default {
       // console.log(' entity_id',  entity_id)
       // const update = true;
       const { user_user_id, user_type_id, system_user, password } = row.user;
-      const FirstName = event.data.FirstName ? event.data.FirstName : row.FirstName;
+      const FirstName = event.data.FirstName
+        ? event.data.FirstName
+        : row.FirstName;
       const LastName = event.data.LastName ? event.data.LastName : row.LastName;
-      const RFID = event.data.RFID || event.data.RFID == "" ? event.data.RFID
-      : (row.RFID ? row.RFID.map(rfid => { return rfid.rfid_number }) : null ) 
+      const RFID =
+        event.data.RFID || event.data.RFID == ""
+          ? event.data.RFID
+          : row.RFID
+          ? row.RFID.map((rfid) => {
+              return rfid.rfid_number;
+            })
+          : null;
       const companyName =
         event.data.companyName || event.data.companyName == ""
           ? event.data.companyName
@@ -3597,13 +3951,15 @@ export default {
           ? row.Phone
           : null;
       const email =
-        event.data.Email == "" || (event.data.Email && event.data.Email.length > 0)
+        event.data.Email == "" ||
+        (event.data.Email && event.data.Email.length > 0)
           ? event.data.Email
           : row.Email;
       let data;
       if (this.isWalkinUser) {
         let length = 8,
-          charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+          charset =
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
           retVal = "";
         let i = 0,
           n = charset.length;
@@ -3653,18 +4009,21 @@ export default {
       formData.append("user_type_id", data.user_type_id);
       formData.append("system_user", data.system_user);
       formData.append("password", data.password);
-      formData.append("company_name", data.company_name ? data.company_name : "");
+      formData.append(
+        "company_name",
+        data.company_name ? data.company_name : ""
+      );
       if (!this.isWalkinUser || data.rfid_number) {
         if (data.rfid_number?.length) {
           for (let i = 0; i < data.rfid_number.length; i++) {
-            formData.append("rfid_number[]", data.rfid_number[i]);            
+            formData.append("rfid_number[]", data.rfid_number[i]);
           }
         } else {
-          formData.append("rfid_number",'');
+          formData.append("rfid_number", "");
         }
       }
       if (!this.isWalkinUser || data.phone)
-        formData.append("phone", data.phone ? data.phone : '');
+        formData.append("phone", data.phone ? data.phone : "");
       formData.append(
         "vehicle_registration",
         data.vehicle_registration ? data.vehicle_registration : ""
@@ -3675,9 +4034,9 @@ export default {
         ? addUserWalkin({ user: formData })
         : updateUserAction({ id: event.key.user_id, user: formData });
 
-        this.editingVisitId = null;
+      this.editingVisitId = null;
       setTimeout(() => {
-        this.dataGrid.refresh().then(function () {
+        this.dataGrid.refresh().then(function() {
           console.log("refreshed");
         });
       }, 3000);
@@ -3736,7 +4095,7 @@ export default {
       // let dataGrid = e.component;
       if (e.command === "select") {
         if (e.parentType === "dataRow" && e.row) {
-          console.log('row', e.row.data);
+          console.log("row", e.row.data);
           if (!this.checkIfSelectable(e.row.data)) {
             e.editorOptions.disabled = true;
           }
@@ -3764,7 +4123,8 @@ export default {
         e.data &&
         e.data.CurrentJourneyStageID &&
         (e.data.CurrentJourneyStageID == "waiting_for_admin_approval" ||
-          e.data.CurrentJourneyStageID == "waiting_for_admin_approval_compliance_failed")
+          e.data.CurrentJourneyStageID ==
+            "waiting_for_admin_approval_compliance_failed")
       ) {
         e.rowElement.classList.add("waiting-for-approval-style");
       }
@@ -4000,29 +4360,29 @@ export default {
 
         // scans
         row.scans.map((scan) => {
-          if(scan.deg)
-          switch (this.selectedTempreture) {
-            case "f":
-              if (scan.unit == "c") {
-                scan.unit = "f";
-                scan.deg = scan.deg * (9 / 5) + 32;
-                scan.Temperature = Math.round(scan.deg * 10) / 10 + " °F";
-              }
-              break;
-            case "c":
-              if (scan.unit == "f") {
-                scan.unit = "c";
-                scan.deg = (scan.deg - 32) * (5 / 9);
-                scan.Temperature = Math.round(scan.deg * 10) / 10 + " °C";
-              }
-              break;
-            case "default":
-              scan.unit = scan.defaultUnitType;
-              scan.deg = scan.defaultDeg;
-              return (scan.Temperature = scan.defaultDeg + scan.defaultUnit);
-            default:
-              break;
-          }
+          if (scan.deg)
+            switch (this.selectedTempreture) {
+              case "f":
+                if (scan.unit == "c") {
+                  scan.unit = "f";
+                  scan.deg = scan.deg * (9 / 5) + 32;
+                  scan.Temperature = Math.round(scan.deg * 10) / 10 + " °F";
+                }
+                break;
+              case "c":
+                if (scan.unit == "f") {
+                  scan.unit = "c";
+                  scan.deg = (scan.deg - 32) * (5 / 9);
+                  scan.Temperature = Math.round(scan.deg * 10) / 10 + " °C";
+                }
+                break;
+              case "default":
+                scan.unit = scan.defaultUnitType;
+                scan.deg = scan.defaultDeg;
+                return (scan.Temperature = scan.defaultDeg + scan.defaultUnit);
+              default:
+                break;
+            }
         });
       });
       this.dataGrid.refresh("changesOnly");
@@ -4032,7 +4392,8 @@ export default {
       const columnNames = this.dataGrid.getVisibleColumns();
       const columns = [];
       for (let i = 0; i < columnNames.length; i++) {
-        if (columnNames[i].allowExporting) columns.push(columnNames[i].dataField);
+        if (columnNames[i].allowExporting)
+          columns.push(columnNames[i].dataField);
       }
       const columnsObject = columns.reduce((a, v) => ({ ...a, [v]: v }), {});
       // console.log("columnsObject", columnsObject);
@@ -4064,13 +4425,28 @@ export default {
     },
 
     checkPermissions(data) {
-      if ((data.scan_data_type.id == 6 && !data.haveExpectedPermittedUserType) || (data.scan_data_type.id != 6 && !data.havePermittedUserType)) {
-        if (data.scans.find((item) => item.scan_data_type.id == 6)) { // has expected scan
-          const expectedScan = data.scans.find((item) => item.scan_data_type.id == 6);
+      if (
+        (data.scan_data_type.id == 6 && !data.haveExpectedPermittedUserType) ||
+        (data.scan_data_type.id != 6 && !data.havePermittedUserType)
+      ) {
+        if (data.scans.find((item) => item.scan_data_type.id == 6)) {
+          // has expected scan
+          const expectedScan = data.scans.find(
+            (item) => item.scan_data_type.id == 6
+          );
           let userTimezone = moment.tz.guess();
-          if (moment.utc(new Date(Date.now())).tz(userTimezone).format("YYYY-MM-DD") < moment.utc(expectedScan.scan_time).tz(userTimezone).format("YYYY-MM-DD"))
-          return true;
-        return false;
+          if (
+            moment
+              .utc(new Date(Date.now()))
+              .tz(userTimezone)
+              .format("YYYY-MM-DD") <
+            moment
+              .utc(expectedScan.scan_time)
+              .tz(userTimezone)
+              .format("YYYY-MM-DD")
+          )
+            return true;
+          return false;
         }
       }
       return false;
@@ -4079,15 +4455,31 @@ export default {
       if (!data.havePermittedUserType) {
         const arr1 = ["16", "1", "5", "4", "8"]; // [Rejected, Checked in, Denied, Signed out / Auto signed out]
         const arr2 = ["1", "5", "4", "8"]; // [Checked in, Denied, Signed out / Auto signed out]
-        const visitRejected = data.scans.find(item => item.scan_data_type.id == 15);
-        const expectedScan = data.scans.find(item => item.scan_data_type.id == 6);
-        const visitDeleted = data.scans.find(item => item.scan_data_type.id == 12);
-        const noShow = data.scans.find(item => item.scan_data_type.id == 7);
+        const visitRejected = data.scans.find(
+          (item) => item.scan_data_type.id == 15
+        );
+        const expectedScan = data.scans.find(
+          (item) => item.scan_data_type.id == 6
+        );
+        const visitDeleted = data.scans.find(
+          (item) => item.scan_data_type.id == 12
+        );
+        const noShow = data.scans.find((item) => item.scan_data_type.id == 7);
         // if (data.scan_data_type.id == 6) return true;
-        if (arr1.includes(data.scan_data_type.id) && visitRejected && !expectedScan) return true;
-        else if (arr2.includes(data.scan_data_type.id) && !expectedScan) return true;
-        else if ((data.scan_data_type.id == 17 && visitDeleted)
-        || (data.scan_data_type.id == 7 && noShow) || (data.scan_data_type.id == 6 && noShow)) return true;
+        if (
+          arr1.includes(data.scan_data_type.id) &&
+          visitRejected &&
+          !expectedScan
+        )
+          return true;
+        else if (arr2.includes(data.scan_data_type.id) && !expectedScan)
+          return true;
+        else if (
+          (data.scan_data_type.id == 17 && visitDeleted) ||
+          (data.scan_data_type.id == 7 && noShow) ||
+          (data.scan_data_type.id == 6 && noShow)
+        )
+          return true;
         else return false;
       }
       return false;
@@ -4096,15 +4488,31 @@ export default {
       if (!data.havePermittedUserType && data.isGracePeriodExpired) {
         const arr1 = ["16", "1", "5", "4", "8"]; // [Rejected, Checked in, Denied, Signed out / Auto signed out]
         const arr2 = ["1", "5", "4", "8"]; // [Checked in, Denied, Signed out / Auto signed out]
-        const visitRejected = data.scans.find(item => item.scan_data_type.id == 15);
-        const expectedScan = data.scans.find(item => item.scan_data_type.id == 6);
-        const visitDeleted = data.scans.find(item => item.scan_data_type.id == 12);
-        const noShow = data.scans.find(item => item.scan_data_type.id == 7);
+        const visitRejected = data.scans.find(
+          (item) => item.scan_data_type.id == 15
+        );
+        const expectedScan = data.scans.find(
+          (item) => item.scan_data_type.id == 6
+        );
+        const visitDeleted = data.scans.find(
+          (item) => item.scan_data_type.id == 12
+        );
+        const noShow = data.scans.find((item) => item.scan_data_type.id == 7);
         // if (data.scan_data_type.id == 6) return true;
-        if (arr1.includes(data.scan_data_type.id) && visitRejected && !expectedScan) return true;
-        else if (arr2.includes(data.scan_data_type.id) && !expectedScan) return true;
-        else if ((data.scan_data_type.id == 17 && visitDeleted)
-        || (data.scan_data_type.id == 7 && noShow) || (data.scan_data_type.id == 6 && noShow)) return true;
+        if (
+          arr1.includes(data.scan_data_type.id) &&
+          visitRejected &&
+          !expectedScan
+        )
+          return true;
+        else if (arr2.includes(data.scan_data_type.id) && !expectedScan)
+          return true;
+        else if (
+          (data.scan_data_type.id == 17 && visitDeleted) ||
+          (data.scan_data_type.id == 7 && noShow) ||
+          (data.scan_data_type.id == 6 && noShow)
+        )
+          return true;
         else return false;
       }
       return false;
@@ -4112,7 +4520,7 @@ export default {
   },
   directives: {
     hide(el, binding) {
-      el.style.display = binding.value ? 'none' : '';
+      el.style.display = binding.value ? "none" : "";
     },
   },
   mounted() {
@@ -4123,24 +4531,24 @@ export default {
     this.getCounts();
     this.fetchComplianceList();
     this.fetchDocuments();
-    this.fetchUserTypes().then((data)=>{
+    this.fetchUserTypes().then((data) => {
       // console.log('dataaaaaa', data);
-      if(data.data){
+      if (data.data) {
         data.data.map((userType) => {
           this.userTypeHeaderFilter.push({
             text: userType.name,
             value: ["UserType", "contains", [userType.id]],
           });
-        })
+        });
       }
     });
     const { resetSelectedRows, currentEntity } = this;
-    if(currentEntity.setting && currentEntity.setting.length > 0){
-      currentEntity.setting.forEach(row => {
-        if(row.name == 'temperature_display_unit_for_company'){
-          this.selectedTempreture = row.pivot ? row.pivot.value : 'c';
+    if (currentEntity.setting && currentEntity.setting.length > 0) {
+      currentEntity.setting.forEach((row) => {
+        if (row.name == "temperature_display_unit_for_company") {
+          this.selectedTempreture = row.pivot ? row.pivot.value : "c";
         }
-      });  
+      });
     }
     resetSelectedRows();
   },
@@ -4155,9 +4563,10 @@ export default {
     // this.fetchAreasWithSession();
     // this.fetchSites();
 
-    this.userRole = this.getUserRole.name.toLowerCase()
+    this.userRole = this.getUserRole.name.toLowerCase();
     // console.log(this.userRole)
-    this.showUserData = this.userRole != "employee" && this.userRole != "fire warden";
+    this.showUserData =
+      this.userRole != "employee" && this.userRole != "fire warden";
   },
 };
 </script>
@@ -4165,22 +4574,37 @@ export default {
 <template>
   <Layout>
     <!-- exporting -->
-    <b-modal id="exportingProgress" hide-footer hide-header size="lg" :scrollable="false">
+    <b-modal
+      id="exportingProgress"
+      hide-footer
+      hide-header
+      size="lg"
+      :scrollable="false"
+    >
       <ExportProgress />
     </b-modal>
 
     <!-- dashboard compliances  -->
-    <b-modal id="dashboardCompliances" hide-footer hide-header size="md" scrollable>
+    <b-modal
+      id="dashboardCompliances"
+      hide-footer
+      hide-header
+      size="md"
+      scrollable
+    >
       <Compliances />
     </b-modal>
 
     <!-- action modal -->
-    <b-modal id="dashboardActionOne" scrollable hide-footer hide-header size="md">
+    <b-modal
+      id="dashboardActionOne"
+      scrollable
+      hide-footer
+      hide-header
+      size="md"
+    >
       <UserCheckinAction :parentGrid="'dashboard'" @submitted="checkInSubmit" />
     </b-modal>
-
-
-
 
     <!-- ACL error modals -->
 
@@ -4193,11 +4617,10 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedAllAttendanceMode/>
+      <UnpermittedAllAttendanceMode />
+    </b-modal>
 
-  </b-modal>
-
-  <b-modal
+    <b-modal
       id="allExpected"
       hide-footer
       hide-header
@@ -4205,11 +4628,10 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedAllExpected/>
+      <UnpermittedAllExpected />
+    </b-modal>
 
-  </b-modal>
-
-  <b-modal
+    <b-modal
       id="allHost"
       hide-footer
       hide-header
@@ -4217,10 +4639,10 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedAllHost/>
-  </b-modal>
+      <UnpermittedAllHost />
+    </b-modal>
 
-  <b-modal
+    <b-modal
       id="allExpectedNotToday"
       hide-footer
       hide-header
@@ -4228,12 +4650,11 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedAllExpectedNotToday/>
-  </b-modal>
+      <UnpermittedAllExpectedNotToday />
+    </b-modal>
 
-
-  <!-- Unpermitted and permitted users modals  -->
-  <b-modal
+    <!-- Unpermitted and permitted users modals  -->
+    <b-modal
       id="someAttendanceMode"
       hide-footer
       hide-header
@@ -4241,10 +4662,10 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedAttendanceMode/>
-  </b-modal>
+      <UnpermittedAttendanceMode />
+    </b-modal>
 
-  <b-modal
+    <b-modal
       id="someExpected"
       hide-footer
       hide-header
@@ -4252,10 +4673,10 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedExpected/>
-  </b-modal>
+      <UnpermittedExpected />
+    </b-modal>
 
-  <b-modal
+    <b-modal
       id="someExpectedNotToday"
       hide-footer
       hide-header
@@ -4263,10 +4684,10 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedExpectedNotToday/>
-  </b-modal>
+      <UnpermittedExpectedNotToday />
+    </b-modal>
 
-  <b-modal
+    <b-modal
       id="someHost"
       hide-footer
       hide-header
@@ -4274,8 +4695,8 @@ export default {
       scrollable
       no-close-on-backdrop
     >
-    <UnpermittedHost/>
-  </b-modal>
+      <UnpermittedHost />
+    </b-modal>
 
     <!-- All users unpermitted -->
     <!-- <b-modal
@@ -4303,12 +4724,25 @@ export default {
     </b-modal> -->
 
     <!-- Attendance Mode Denied Access -->
-    <b-modal id="attendanceModeDeniedAccess" hide-footer size="lg" scrollable hide-header no-close-on-backdrop>
-      <AttendanceModeDeniedAccess/>
+    <b-modal
+      id="attendanceModeDeniedAccess"
+      hide-footer
+      size="lg"
+      scrollable
+      hide-header
+      no-close-on-backdrop
+    >
+      <AttendanceModeDeniedAccess />
     </b-modal>
 
     <!-- Signin mass action -->
-    <b-modal id="signinMassaction" hide-footer hide-header size="md" :scrollable="false">
+    <b-modal
+      id="signinMassaction"
+      hide-footer
+      hide-header
+      size="md"
+      :scrollable="false"
+    >
       <MassactionIndex :selectedUsers="selectedRowsData" />
     </b-modal>
 
@@ -4339,7 +4773,9 @@ export default {
               <h5
                 class="mb-0"
                 :class="
-                  scan.scan_data_type.name == `Checked in` ? 'in-color' : 'out-color '
+                  scan.scan_data_type.name == `Checked in`
+                    ? 'in-color'
+                    : 'out-color '
                 "
               >
                 {{ scan.scan_data_type.name }}
@@ -4347,7 +4783,9 @@ export default {
               <i
                 class="mdi mdi-account-arrow-left status-icon mx-2"
                 :class="
-                  scan.scan_data_type.name == `Checked in` ? `in-color` : `out-color `
+                  scan.scan_data_type.name == `Checked in`
+                    ? `in-color`
+                    : `out-color `
                 "
               ></i>
             </div>
@@ -4446,7 +4884,6 @@ export default {
     </b-modal>
 
     <AlertFoundActiveSession />
-
     <PageHeader :title="title" :items="items" />
     <div class="row">
       <div class="col-xl-4"></div>
@@ -4505,8 +4942,14 @@ export default {
         :selected-row-keys="selectedRowKeys"
         @editing-start="start($event)"
         @edit-canceling="isEdit = false"
-        @edit-canceled="isEdit = false; editingVisitId = null"
-        @saved="isEdit = false; editingVisitId = null"
+        @edit-canceled="
+          isEdit = false;
+          editingVisitId = null;
+        "
+        @saved="
+          isEdit = false;
+          editingVisitId = null;
+        "
         @row-updated="updateRow($event)"
         @content-ready="contentReady($event)"
         @editor-preparing="onEditorPreparing($event)"
@@ -4592,7 +5035,12 @@ export default {
             location="before"
           />
           <DxItem
-            v-if="commonActions && (commonActions.includes('Manage visit') || commonActions.includes('Approve') || commonActions.includes('Reject'))"
+            v-if="
+              commonActions &&
+                (commonActions.includes('Manage visit') ||
+                  commonActions.includes('Approve') ||
+                  commonActions.includes('Reject'))
+            "
             template="lineTemplate"
             location="before"
           />
@@ -4607,7 +5055,11 @@ export default {
             location="before"
           /> -->
           <DxItem
-            v-if="commonActions && (commonActions.includes('Edit') || commonActions.includes('Delete'))"
+            v-if="
+              commonActions &&
+                (commonActions.includes('Edit') ||
+                  commonActions.includes('Delete'))
+            "
             template="lineTemplate"
             location="before"
           />
@@ -4630,7 +5082,7 @@ export default {
 
         <DxColumn
           data-field="Image"
-          caption="User Image"
+          :caption="$t('User Image')"
           cell-template="image-cell"
           :allow-filtering="false"
           :allow-editing="false"
@@ -4644,17 +5096,22 @@ export default {
 
         <DxColumn
           data-field="FirstName"
+          :caption="$t('First Name')"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
           :visible="true"
           :width="200"
         >
           <DxRequiredRule />
-          <DxStringLengthRule :max="15" message="The maximum length is 15 characters." />
+          <DxStringLengthRule
+            :max="15"
+            message="The maximum length is 15 characters."
+          />
         </DxColumn>
 
         <DxColumn
           data-field="LastName"
+          :caption="$t('Last Name')"
           :visible="true"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
@@ -4662,13 +5119,17 @@ export default {
         >
           <DxCustomRule
             :validation-callback="validateLastName"
-            message="Last Name is required"
+            :message="$t('Last Name is required')"
           />
-          <DxStringLengthRule :max="15" message="The maximum length is 15 characters." />
+          <DxStringLengthRule
+            :max="15"
+            message="The maximum length is 15 characters."
+          />
         </DxColumn>
 
         <DxColumn
           data-field="UserType"
+          :caption="$t('User Type')"
           :allow-editing="false"
           :visible="true"
           :allow-filtering="false"
@@ -4679,7 +5140,7 @@ export default {
 
         <DxColumn
           data-field="Status"
-          caption="Status"
+          :caption="$t('Status')"
           cell-template="status-cell"
           :allow-editing="false"
           :visible="true"
@@ -4696,6 +5157,7 @@ export default {
 
         <DxColumn
           data-field="CurrentJourneyStage"
+          :caption="$t('Current Journey Stage')"
           :allow-editing="false"
           :visible="true"
           :allow-filtering="false"
@@ -4722,9 +5184,9 @@ export default {
                     scan.scan_data_type.id &&
                     scan.scan_data_type.id == '6'
                 ) &&
-                (data.data.CurrentJourneyStageID ==
-                  'waiting_for_admin_approval_compliance_failed' ||
-                  data.data.CurrentJourneyStageID == 'compliance_failed')
+                  (data.data.CurrentJourneyStageID ==
+                    'waiting_for_admin_approval_compliance_failed' ||
+                    data.data.CurrentJourneyStageID == 'compliance_failed')
               "
               @click="$bvModal.show('reloadCompliance' + data.data.scans[0].id)"
             >
@@ -4738,7 +5200,9 @@ export default {
               hide-header
               hide-footer
             >
-              <div class="reload-compliance-modal-header">Resend Compliance</div>
+              <div class="reload-compliance-modal-header">
+                Resend Compliance
+              </div>
 
               <div class="reload-compliance-modal-content">
                 <p>
@@ -4762,7 +5226,9 @@ export default {
                 </button>
                 <button
                   class="cancel-btn"
-                  @click="$bvModal.hide('reloadCompliance' + data.data.scans[0].id)"
+                  @click="
+                    $bvModal.hide('reloadCompliance' + data.data.scans[0].id)
+                  "
                 >
                   Cancel
                 </button>
@@ -4772,8 +5238,8 @@ export default {
         </template>
 
         <DxColumn
-        data-field="currentReason"
-          caption="Current Reason"
+          data-field="currentReason"
+          :caption="$t('Current Reason')"
           data-type="string"
           :allow-header-filtering="false"
           :allow-filtering="false"
@@ -4781,12 +5247,13 @@ export default {
           :calculate-cell-value="getCurrentReason"
           :visible="
             getVaccinePCRColumnAppearance &&
-            getVaccinePCRColumnAppearance.scanReason
+              getVaccinePCRColumnAppearance.scanReason
           "
         />
 
         <DxColumn
           data-field="site"
+          :caption="$t('Site')"
           :allow-filtering="false"
           :allow-header-filtering="true"
           :allow-editing="false"
@@ -4801,7 +5268,7 @@ export default {
 
         <DxColumn
           data-field="ExpectedVisitTime"
-          caption="Expected Time"
+          :caption="$t('Expected Time')"
           :allow-editing="false"
           data-type="datetime"
           format="dd/MM/yyyy - hh:mm:ss a"
@@ -4814,7 +5281,7 @@ export default {
 
         <DxColumn
           data-field="Arrival"
-          caption="Arrival Time"
+          :caption="$t('Arrival Time')"
           :allow-editing="false"
           data-type="datetime"
           format="dd/MM/yyyy - hh:mm:ss a"
@@ -4827,7 +5294,7 @@ export default {
 
         <DxColumn
           data-field="Departure"
-          caption="Departure Time"
+          :caption="$t('Departure Time')"
           :allow-editing="false"
           data-type="datetime"
           format="dd/MM/yyyy - hh:mm:ss a"
@@ -4840,7 +5307,7 @@ export default {
 
         <DxColumn
           data-field="companyName"
-          caption="Company"
+          :caption="$t('Company')"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
           :visible="true"
@@ -4848,6 +5315,7 @@ export default {
 
         <DxColumn
           data-field="visitNotes"
+          :caption="$t('Visit Notes')"
           :allow-editing="false"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
@@ -4858,13 +5326,16 @@ export default {
 
         <DxColumn
           data-field="Email"
-          caption="Email Address"
+          :caption="$t('Email Address')"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
           :visible="true"
           :width="200"
         >
-          <DxPatternRule :pattern="pattern" message="Email address is invalid" />
+          <DxPatternRule
+            :pattern="pattern"
+            message="Email address is invalid"
+          />
           <DxCustomRule
             :validation-callback="validateEmail"
             :reevaluate="true"
@@ -4878,7 +5349,7 @@ export default {
 
         <DxColumn
           data-field="countryCode"
-          caption="Country Code"
+          :caption="$t('Country Code')"
           :allow-header-filtering="false"
           :allow-filtering="false"
           :visible="isEdit"
@@ -4899,7 +5370,7 @@ export default {
 
         <DxColumn
           data-field="Phone"
-          caption="Phone Number"
+          :caption="$t('Phone Number')"
           data-type="number"
           alignment="left"
           :allow-header-filtering="false"
@@ -4919,6 +5390,7 @@ export default {
 
         <DxColumn
           data-field="vehicleRegistration"
+          :caption="$t('Vehicle Registration')"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
           :visible="true"
@@ -4926,20 +5398,28 @@ export default {
 
         <DxColumn
           data-field="RFID"
+          :caption="$t('RFID')"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
-          :allow-sorting = "false"
+          :allow-sorting="false"
           :visible="true"
           :allow-editing="false"
           cell-template="rfid-template"
-          />
-          <template #rfid-template="{data}">
-            {{ data.data.scan_data_type_id == 5 && data.data.user_id.includes('undefined') ? '-' : data.data.RFID ? rfidFormatter(data.data.RFID) : '-' }}          
-          </template>
+        />
+        <template #rfid-template="{data}">
+          {{
+            data.data.scan_data_type_id == 5 &&
+            data.data.user_id.includes("undefined")
+              ? "-"
+              : data.data.RFID
+              ? rfidFormatter(data.data.RFID)
+              : "-"
+          }}
+        </template>
 
         <DxColumn
           data-field="ID"
-          caption="ID"
+          :caption="$t('ID')"
           :allow-header-filtering="false"
           :filter-operations="allowedOperations"
           :allow-editing="false"
@@ -4949,7 +5429,7 @@ export default {
 
         <DxColumn
           data-field="UserData"
-          caption="User Data"
+          :caption="$t('User Data')"
           type="buttons"
           :allow-filtering="false"
           :allow-exporting="false"
@@ -4966,22 +5446,48 @@ export default {
 
         <template #user-edit-template="{data}">
           <div>
-            <p v-if="(data.data.scan_data_type_id == 5 && data.data.user_id.includes('undefined'))
-              || ((data.data.scan_data_type.id == 6 && !data.data.haveExpectedPermittedUserType) || (data.data.scan_data_type.id != 6 &&!data.data.havePermittedUserType))"> - </p>
+            <p
+              v-if="
+                (data.data.scan_data_type_id == 5 &&
+                  data.data.user_id.includes('undefined')) ||
+                  (data.data.scan_data_type.id == 6 &&
+                    !data.data.haveExpectedPermittedUserType) ||
+                    (data.data.scan_data_type.id != 6 &&
+                      !data.data.havePermittedUserType)
+              "
+            >
+              -
+            </p>
 
-            <template v-else-if="editingVisitId == data.data.visit_id && !data.data.user_id.includes('undefined')">
-              <button class="save-user-button" @click="saveRow(data)">Save</button>
-              <button class="cancel-user-button" @click="cancelEdit(data)">Cancel</button>
+            <template
+              v-else-if="
+                editingVisitId == data.data.visit_id &&
+                  !data.data.user_id.includes('undefined')
+              "
+            >
+              <button class="save-user-button" @click="saveRow(data)">
+                Save
+              </button>
+              <button class="cancel-user-button" @click="cancelEdit(data)">
+                Cancel
+              </button>
             </template>
-            <template v-else-if="editingVisitId != data.data.visit_id && !data.data.user_id.includes('undefined')">
-              <button class="edit-user-button" @click="startEdit(data)">Edit User</button>
+            <template
+              v-else-if="
+                editingVisitId != data.data.visit_id &&
+                  !data.data.user_id.includes('undefined')
+              "
+            >
+              <button class="edit-user-button" @click="startEdit(data)">
+                Edit User
+              </button>
             </template>
           </div>
         </template>
 
         <DxColumn
           data-field="Actions"
-          caption="Actions"
+          :caption="$t('Actions')"
           :min-width="420"
           :allow-filtering="false"
           :allow-exporting="false"
@@ -5014,38 +5520,52 @@ export default {
 
               <DxColumn
                 data-field="action"
+                :caption="$t('Action')"
                 cell-template="status-cell"
                 :calculate-cell-value="getStatusData"
               />
 
               <DxColumn
                 data-field="action_by"
-                caption="By"
+                :caption="$t('By')"
                 :calculate-cell-value="calculateActionBy"
               />
-              <DxColumn data-field="attendance_code" caption="Attendance Code" :width="400"  css-class="attendanceCodeColumn" data-type="string"
-              :allow-header-filtering="false" :allow-filtering="false"
-              :visible="getVaccinePCRColumnAppearance && getVaccinePCRColumnAppearance.scanAttendanceCode"/>
-
               <DxColumn
-                data-field="reason"
-                caption="Reason"
+                data-field="attendance_code"
+                :caption="$t('Attendance Code')"
+                :width="400"
+                css-class="attendanceCodeColumn"
                 data-type="string"
                 :allow-header-filtering="false"
                 :allow-filtering="false"
                 :visible="
                   getVaccinePCRColumnAppearance &&
-                  getVaccinePCRColumnAppearance.scanReason
+                    getVaccinePCRColumnAppearance.scanAttendanceCode
                 "
               />
 
-              <DxColumn data-field="created_at" caption="At" />
-              <DxColumn data-field="journey_stage" caption="Journey Stage" />
+              <DxColumn
+                data-field="reason"
+                :caption="$t('Reason')"
+                data-type="string"
+                :allow-header-filtering="false"
+                :allow-filtering="false"
+                :visible="
+                  getVaccinePCRColumnAppearance &&
+                    getVaccinePCRColumnAppearance.scanReason
+                "
+              />
+
+              <DxColumn data-field="created_at" :caption="$t('At')" />
+              <DxColumn
+                data-field="journey_stage"
+                :caption="$t('Journey Stage')"
+              />
 
               <DxColumn
                 data-field="Image"
                 css-class="dash-imgPosition"
-                caption="Scan Image"
+                :caption="$t('Scan Image')"
                 id="ScanImage"
                 cell-template="image-cell"
                 :allow-filtering="false"
@@ -5055,26 +5575,36 @@ export default {
                 <DxHeaderFilter :allow-search="false" />
               </DxColumn>
 
-              <DxColumn data-field="Area" />
+              <DxColumn data-field="Area"  :caption="$t('Area')" />
 
               <DxColumn
                 data-field="Host"
+                :caption="$t('Host')"
                 :visible="
-                  getVaccinePCRColumnAppearance && getVaccinePCRColumnAppearance.scanHost
+                  getVaccinePCRColumnAppearance &&
+                    getVaccinePCRColumnAppearance.scanHost
                 "
               />
 
-              <DxColumn data-field="device" />
+              <DxColumn data-field="device"  :caption="$t('Device')" />
 
-              <DxColumn data-field="InputType" caption="Input" />
+              <DxColumn data-field="InputType" :caption="$t('Input')" />
 
-              <DxColumn data-field="Temperature" cell-template="temperature-cell"/>
+              <DxColumn
+                data-field="Temperature"
+                :caption="$t('Temperature')"
+                cell-template="temperature-cell"
+              />
 
-              <DxColumn data-field="hasMask" cell-template="mask-cell" caption="Has a Mask?"/>
+              <DxColumn
+                data-field="hasMask"
+                cell-template="mask-cell"
+                :caption="$t('Has a Mask?')"
+              />
 
               <DxColumn
                 data-field="Compliances"
-                caption="Compliance"
+                :caption="$t('Compliance')"
                 cell-template="compliance-cell"
                 :allow-filtering="false"
               >
@@ -5083,16 +5613,17 @@ export default {
 
               <DxColumn
                 data-field="VaccineDocument"
-                caption="Document - Vaccine/PCR"
+                :caption="$t('Document - Vaccine/PCR')"
                 cell-template="document-cell"
                 :visible="
                   getVaccinePCRColumnAppearance &&
-                  getVaccinePCRColumnAppearance.scanDocument
+                    getVaccinePCRColumnAppearance.scanDocument
                 "
               />
 
               <DxColumn
                 data-field="notes"
+                :caption="$t('Notes')"
                 :width="250"
                 cell-template="visit-notes-cell"
               />
@@ -5113,8 +5644,8 @@ export default {
                     style="cursor: pointer"
                     v-if="
                       data.data.originalVisitNotes &&
-                      data.data.originalVisitNotes.length > 37 &&
-                      data.data.originalVisitNotes !== '-'
+                        data.data.originalVisitNotes.length > 37 &&
+                        data.data.originalVisitNotes !== '-'
                     "
                     @click="changeFullText(data.data, true)"
                   >
@@ -5128,7 +5659,8 @@ export default {
                   <!-- DENIED & AUTO SIGNED OUT & DELETED STATUS -->
                   <div
                     v-if="
-                      data.data.scan_data_type.id == 5 || data.data.scan_data_type.id == 8
+                      data.data.scan_data_type.id == 5 ||
+                        data.data.scan_data_type.id == 8
                     "
                   >
                     <span class="text-red font-weight-bold">{{
@@ -5203,8 +5735,8 @@ export default {
                   <div
                     v-else-if="
                       data.data.scan_data_type.id == 4 ||
-                      data.data.scan_data_type.id == 15 ||
-                      data.data.scan_data_type.id == 12
+                        data.data.scan_data_type.id == 15 ||
+                        data.data.scan_data_type.id == 12
                     "
                   >
                     <span class="text-red font-weight-bold">{{
@@ -5289,9 +5821,10 @@ export default {
 
                   <!-- NO SHOW VISIT STATUS -->
                   <div v-else-if="data.data.scan_data_type.id == 7">
-                    <span style="font-weight: 700; font-size=16px; color: #000000">{{
-                      data.data.scan_data_type.name
-                    }}</span>
+                    <span
+                      style="font-weight: 700; font-size=16px; color: #000000"
+                      >{{ data.data.scan_data_type.name }}</span
+                    >
                     <svg
                       tabindex="0"
                       v-b-tooltip
@@ -5313,7 +5846,11 @@ export default {
                       :target="data.data.id"
                       triggers="click blur"
                     >
-                      {{ data.data.failed_message ? data.data.failed_message : "-" }}
+                      {{
+                        data.data.failed_message
+                          ? data.data.failed_message
+                          : "-"
+                      }}
                     </b-tooltip>
                   </div>
 
@@ -5328,7 +5865,7 @@ export default {
                   <div
                     v-else-if="
                       data.data.scan_data_type.id == 11 ||
-                      data.data.scan_data_type.id == 18
+                        data.data.scan_data_type.id == 18
                     "
                   >
                     <span>{{ data.data.scan_data_type.name }}</span>
@@ -5336,9 +5873,10 @@ export default {
 
                   <!-- VISIT APPROVED STATUS -->
                   <div v-else-if="data.data.scan_data_type.id == 14">
-                    <span style="font-weight: 700; font-size=16px; color: #2680EB">{{
-                      data.data.scan_data_type.name
-                    }}</span>
+                    <span
+                      style="font-weight: 700; font-size=16px; color: #2680EB"
+                      >{{ data.data.scan_data_type.name }}</span
+                    >
                   </div>
 
                   <div v-else class="text-green font-weight-bold">
@@ -5352,7 +5890,9 @@ export default {
                   <ImageCell
                     v-if="!data.data.Image"
                     :image="data.data.Image"
-                    :name="data.data.FirstName ? data.data.FirstName.charAt(0) : ''"
+                    :name="
+                      data.data.FirstName ? data.data.FirstName.charAt(0) : ''
+                    "
                   />
                   <img
                     class="img-fluid rounded-circle"
@@ -5365,13 +5905,36 @@ export default {
 
               <template #temperature-cell="{ data }">
                 <div class="float-left">
-                  <span v-if="data.value == '-'" class="dash-normal-color font-weight-bold">{{ data.value }}</span>
-                  <span v-else class="font-weight-bold" :class="data.data.failedKey == 'high_temperature'  ? 'text-red' : 'text-green'">{{ data.value }}</span>
+                  <span
+                    v-if="data.value == '-'"
+                    class="dash-normal-color font-weight-bold"
+                    >{{ data.value }}</span
+                  >
+                  <span
+                    v-else
+                    class="font-weight-bold"
+                    :class="
+                      data.data.failedKey == 'high_temperature'
+                        ? 'text-red'
+                        : 'text-green'
+                    "
+                    >{{ data.value }}</span
+                  >
                 </div>
               </template>
 
               <template #mask-cell="{ data }">
-                <span :class="data.data.hasMask == 'Yes' ? 'text-green' : data.data.hasMask == 'No' ? 'text-red' : 'dash-normal-color' " class="font-weight-bold">{{ data.data.hasMask }}</span>
+                <span
+                  :class="
+                    data.data.hasMask == 'Yes'
+                      ? 'text-green'
+                      : data.data.hasMask == 'No'
+                      ? 'text-red'
+                      : 'dash-normal-color'
+                  "
+                  class="font-weight-bold"
+                  >{{ data.data.hasMask }}</span
+                >
               </template>
 
               <template #compliance-cell="{ data }">
@@ -5397,10 +5960,12 @@ export default {
                   "
                   v-b-modal="
                     data.data.vaccine_document != 'Not Applicable' &&
-                    data.data.vaccine_document != '-' &&
-                    'vaccineDetailsModal'
+                      data.data.vaccine_document != '-' &&
+                      'vaccineDetailsModal'
                   "
-                  :class="renderVaccineDocumentColor(data.data.vaccine_document)"
+                  :class="
+                    renderVaccineDocumentColor(data.data.vaccine_document)
+                  "
                   >{{ data.data.vaccine_document }}
                   <!-- <svg
                     v-if="
@@ -5603,7 +6168,7 @@ export default {
         <template #exportButtonTemplate>
           <DxDropDownButton
             :items="buttonData"
-            text="Export"
+            text="Exportt"
             @item-click="serverSideExport"
             v-if="isServerSideExport"
           />
@@ -5617,8 +6182,11 @@ export default {
         </template>
 
         <template #columnButtonTemplate>
-          <button class="custom-columns mx-1" @click="dataGrid.showColumnChooser()">
-            <span class="custom-text">Columns </span>
+          <button
+            class="custom-columns mx-1"
+            @click="dataGrid.showColumnChooser()"
+          >
+            <span class="custom-text">{{ $t('Columns') }} </span>
 
             <span class="custom-icon">
               <b-icon icon="caret-down-fill"></b-icon>
@@ -5655,7 +6223,7 @@ export default {
               data.data.scan_data_type.id == 5 ||
               data.data.scan_data_type.id == 8 ||
               data.data.scan_data_type.id == 16 || // REJECTED
-              data.data.scan_data_type.id == 17 // DELETED
+                data.data.scan_data_type.id == 17 // DELETED
             "
           >
             <span class="text-red font-weight-bold">{{
@@ -5702,17 +6270,21 @@ export default {
               xmlns="http://www.w3.org/2000/svg"
               v-if="
                 (data.data.scan_data_type.id != 6 ||
-                  (data.data.scans.find((item) => item.scan_data_type.id == 13) &&
+                  (data.data.scans.find(
+                    (item) => item.scan_data_type.id == 13
+                  ) &&
                     data.data.scans.filter(
                       (item) =>
-                        item.scan_data_type.id == 13 && item.action_by.type == 'Admin'
+                        item.scan_data_type.id == 13 &&
+                        item.action_by.type == 'Admin'
                     ).length !=
-                      data.data.scans.filter((item) => item.scan_data_type.id == 13)
-                        .length)) &&
-                data.data.scan_data_type.id != 7 &&
-                data.data.scan_data_type.id != 16 &&
-                data.data.area &&
-                data.data.area.full_path.includes('>')
+                      data.data.scans.filter(
+                        (item) => item.scan_data_type.id == 13
+                      ).length)) &&
+                  data.data.scan_data_type.id != 7 &&
+                  data.data.scan_data_type.id != 16 &&
+                  data.data.area &&
+                  data.data.area.full_path.includes('>')
               "
             >
               <path
@@ -5726,10 +6298,12 @@ export default {
               triggers="click blur"
               v-if="
                 (data.data.scan_data_type.id != 6 ||
-                  data.data.scans.find((item) => item.scan_data_type.id == 13)) &&
-                data.data.scan_data_type.id != 7 &&
-                data.data.area &&
-                data.data.area.full_path.includes('>')
+                  data.data.scans.find(
+                    (item) => item.scan_data_type.id == 13
+                  )) &&
+                  data.data.scan_data_type.id != 7 &&
+                  data.data.area &&
+                  data.data.area.full_path.includes('>')
               "
             >
               {{
@@ -5756,8 +6330,8 @@ export default {
               style="cursor: pointer"
               v-if="
                 data.data.originalVisitNotes &&
-                data.data.originalVisitNotes.length > 37 &&
-                data.data.originalVisitNotes !== '-'
+                  data.data.originalVisitNotes.length > 37 &&
+                  data.data.originalVisitNotes !== '-'
               "
               @click="changeFullText(data.data, false)"
             >
@@ -5892,8 +6466,18 @@ export default {
               Manage Visit
             </button>
 
-            <template v-if="data.data.user.is_active && !data.data.isDeletedUser && !data.data.user_id.includes('undefined')">
-              <div v-b-tooltip.hover :id="data.data.Data.id + 'signinout'" :tabindex="data.data.Data.id">
+            <template
+              v-if="
+                data.data.user.is_active &&
+                  !data.data.isDeletedUser &&
+                  !data.data.user_id.includes('undefined')
+              "
+            >
+              <div
+                v-b-tooltip.hover
+                :id="data.data.Data.id + 'signinout'"
+                :tabindex="data.data.Data.id"
+              >
                 <button
                   v-hide="cantEnterArea(data.data)"
                   :disabled="isSelectionMode || checkPermissions(data.data)"
@@ -5903,14 +6487,14 @@ export default {
                   Sign in/out
                 </button>
               </div>
-              
+
               <b-tooltip
                 v-if="checkPermissions(data.data)"
                 placement="bottomright"
                 :target="data.data.Data.id + 'signinout'"
                 triggers="hover blur"
               >
-              {{"The action is available on visit day"}}
+                {{ "The action is available on visit day" }}
               </b-tooltip>
             </template>
           </div>
@@ -5921,14 +6505,13 @@ export default {
 </template>
 
 <style lang="scss" scoped>
-
 .refresh-icon {
   background-color: #103f5e;
   border-radius: 50%;
   color: white;
 }
 
-.edit-user-button{
+.edit-user-button {
   color: #fff !important;
   background-color: #103f5e !important;
   border-color: #103f5e !important;
@@ -5937,19 +6520,19 @@ export default {
   border-radius: 4px;
 }
 
-.save-user-button{
+.save-user-button {
   background: #34c38f;
   border-radius: 4px;
-  width: 54px!important;
-  height: 27!important;
-  color: #fff!important;
-  margin-right: 14px!important;
+  width: 54px !important;
+  height: 27 !important;
+  color: #fff !important;
+  margin-right: 14px !important;
   border: none;
 }
 
-.cancel-user-button{
-  background:none;
-  color: #f46a6a!important;
+.cancel-user-button {
+  background: none;
+  color: #f46a6a !important;
   border: none;
 }
 .mdi-refresh::before {
@@ -6186,7 +6769,7 @@ h4 {
   color: #34c38f;
 }
 
-.float-left{
+.float-left {
   float: left !important;
 }
 
@@ -6210,18 +6793,20 @@ h4 {
 </style>
 
 <style lang="scss">
-.dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit .dx-link, .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused), .dx-datagrid-rowsview .dx-row-focused.dx-data-row > tr > td:not(.dx-focused) {
-    background: unset;
-    color: unset;
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit .dx-link,
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row > tr > td:not(.dx-focused) {
+  background: unset;
+  color: unset;
 }
 .dx-toolbar .dx-toolbar-item {
-  padding:0px!important
+  padding: 0px !important;
 }
- .attendanceCodeColumn {
+.attendanceCodeColumn {
   white-space: break-spaces;
 }
-div[id*="reloadCompliance"]{
-  .modal-dialog.modal-md.modal-dialog-scrollable{
+div[id*="reloadCompliance"] {
+  .modal-dialog.modal-md.modal-dialog-scrollable {
     margin-top: 200px;
   }
 
@@ -6476,7 +7061,9 @@ div[id*="reloadCompliance"]{
   }
 }
 
-.custom-activeRadio.circle-position .custom-radio .custom-control-label::before {
+.custom-activeRadio.circle-position
+  .custom-radio
+  .custom-control-label::before {
   top: 0;
 }
 .custom-activeRadio.circle-position .custom-radio .custom-control-label::after {
@@ -6540,7 +7127,7 @@ div[id*="reloadCompliance"]{
       line-height: 19px !important;
     }
     .mx-input {
-      margin-right:5px;
+      margin-right: 5px;
       height: 27px !important ;
       top: 34.11% !important;
       bottom: 62.89% !important;
@@ -6581,10 +7168,10 @@ filter-input {
     }
     .mx-input::placeholder {
       color: #ffffff !important;
-      margin-right: 5px!important;
+      margin-right: 5px !important;
     }
-    .mx-input{
-      margin-right: 5px!important;
+    .mx-input {
+      margin-right: 5px !important;
     }
   }
 }
@@ -6599,7 +7186,7 @@ filter-input {
   // top: 10px;
 }
 
-.dash-normal-color{
+.dash-normal-color {
   color: #495057 !important;
 }
 .custom-managevisit {
@@ -6764,7 +7351,8 @@ filter-input {
 }
 
 [aria-label="Column RFID"] {
-  .dx-sort.dx-sort-up,.dx-sort.dx-sort-down {
+  .dx-sort.dx-sort-up,
+  .dx-sort.dx-sort-down {
     display: none !important;
   }
 }
