@@ -49,6 +49,7 @@ export default {
       this.logout();
     },
     switchLanguage(lang) {
+      localStorage.setItem('language', lang)
       i18n.locale = lang
     },
   },
@@ -216,7 +217,7 @@ export default {
                   ? '#96ABB8'
                   : '#103F5E',
             }"
-            >Emergency List</span
+            >{{$t('Emergency List')}}</span
           >
         </div>
         <!-- <span class="emergency-list" style="cursor: pointer" @click="redirectToExpextedVisitors">Add Visits</span> -->
@@ -258,7 +259,7 @@ export default {
                   ? '#96ABB8'
                   : '#103F5E',
             }"
-            >Add Visits</span
+            >{{ $t('Add Visits') }}</span
           >
         </div>
 
@@ -333,7 +334,7 @@ export default {
             <i
               class="bx bx-log-in font-size-16 align-middle mr-1 text-danger"
             ></i>
-            Logout
+            {{$t('Logout')}}
           </a>
         </b-dropdown>
       </div>
